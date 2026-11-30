@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.10 Mixed Economic System · SISB IGCSE Economics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="sisb-tracker.js"></script>
+<script src="sisb-dragdrop.js"></script>
+<style>
+
+
+:root{
+  --navy:#002F6C; --blue:#008BCC; --orange:#FF8F1C; --dorange:#B85C00; --red:#C8102E; --green:#1B7F3B;
+  --ink:#1F2937; --muted:#6B7280; --line:#D6DEE8; --bg:#F3F6FA; --card:#FFFFFF;
+  --pale-blue:#E6F3FA; --pale-orange:#FFF1E2; --pale-red:#FBEAEC; --pale-green:#E9F5EC; --pale-navy:#E8EDF4;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Lato,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.5}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+header.top{background:var(--navy);color:#fff;padding:14px 16px 0}
+.wrap{max-width:1120px;margin:0 auto}
+.brandrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo-tile{background:#fff;border-radius:10px;padding:7px 10px;display:flex;align-items:center;flex:none}
+.logo-tile img{display:block;height:56px;width:auto}
+@media (max-width:520px){.logo-tile img{height:44px}}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9CC9EA;font-weight:700}
+h1{margin:2px 0 0;font-size:26px;font-weight:900}
+.sub{color:#C9D6E8;font-size:14px;margin:2px 0 10px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:6px;-webkit-overflow-scrolling:touch}
+.tab{background:transparent;border:0;color:#C9D6E8;padding:10px 14px;border-radius:10px 10px 0 0;font-weight:700;white-space:nowrap;display:flex;gap:8px;align-items:center}
+.tab .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.15);font-size:12px}
+.tab.on{background:var(--bg);color:var(--navy)}
+.tab.on .n{background:var(--orange);color:#fff}
+.tab.done .n{background:var(--green);color:#fff}
+.progress{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.progress .wrap{display:flex;align-items:center;gap:12px;padding:8px 16px;font-size:14px;color:var(--muted)}
+.bar{flex:1;height:8px;background:var(--pale-navy);border-radius:99px;overflow:hidden}
+.bar>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--orange));transition:width .4s}
+main{padding:18px 16px 60px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border-radius:14px;border:1px solid var(--line);padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 6px;color:var(--navy);font-size:21px}
+.card h3{margin:0 0 6px;color:var(--navy);font-size:17px}
+.lead{color:var(--muted);margin:0 0 12px}
+.badge{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.06em;padding:3px 8px;border-radius:99px;text-transform:uppercase}
+.b-th{background:var(--pale-orange);color:var(--dorange)}
+.b-int{background:var(--pale-blue);color:#005B87}
+.btn{border:2px solid var(--navy);background:#fff;color:var(--navy);padding:9px 14px;border-radius:10px;font-weight:700}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.orange{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.sm{padding:6px 10px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--pale-green);border-left:5px solid var(--green)}
+.fb.no{background:var(--pale-red);border-left:5px solid var(--red)}
+.fb.info{background:var(--pale-blue);border-left:5px solid var(--blue)}
+.choice{border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;font-weight:700;color:var(--navy);min-width:120px}
+.choice.ok{border-color:var(--green);background:var(--pale-green)}
+.choice.no{border-color:var(--red);background:var(--pale-red)}
+/* problem tab */
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.tl{border-left:5px solid var(--orange);background:var(--pale-orange);border-radius:10px;padding:12px}
+.tl b{color:var(--navy);display:block}
+.big{font-size:28px;font-weight:900;color:var(--navy)}
+/* shift lab */
+.lab{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+@media (max-width:860px){.lab{grid-template-columns:1fr}}
+.cases{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.case{border:2px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:14px;font-weight:700;color:var(--navy)}
+.case.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.case .fl{font-size:10px;font-weight:900;margin-right:4px;color:var(--dorange)}
+.case.on .fl{color:var(--orange)}
+.chartbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px}
+svg.chart{width:100%;height:auto;display:block;touch-action:manipulation}
+.steps{display:flex;gap:4px;margin:10px 0}
+.st{flex:1;text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding:6px 2px;border-radius:8px;background:var(--pale-navy)}
+.st.on{background:var(--navy);color:#fff}
+.st.done{background:#CFE3F3;color:var(--navy)}
+.readout{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.ro{background:var(--pale-navy);border-radius:8px;padding:6px 8px;text-align:center}
+.ro small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.ro span{font-weight:900;color:var(--navy);font-size:17px}
+.ro.gap span{color:var(--red)}
+.steptext{min-height:150px}
+.steptext .label{font-size:12px;font-weight:900;letter-spacing:.06em;color:var(--orange);text-transform:uppercase}
+.steptext p{margin:6px 0}
+.q{background:var(--pale-blue);border-radius:10px;padding:10px 12px;margin-top:8px}
+.q .row{margin-top:6px}
+.q.nudge{animation:nudge .5s}
+@keyframes nudge{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.choice:disabled{cursor:default}
+.fact{background:var(--pale-orange);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14px}
+.missions{display:grid;gap:6px;margin-top:10px}
+.mi{display:flex;gap:8px;align-items:center;font-size:14px;padding:6px 10px;border-radius:8px;background:var(--pale-navy)}
+.mi .tick{width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;font-size:12px;color:#fff;flex:none}
+.mi.done{background:var(--pale-green)}
+.mi.done .tick{background:var(--green);border-color:var(--green)}
+.free{display:none;gap:10px;flex-wrap:wrap;align-items:center;background:var(--pale-navy);border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:14px}
+.free.on{display:flex}
+.free select,.free input{font-family:inherit;font-size:14px}
+.toggle{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--navy)}
+/* sorter */
+.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;padding:10px;border:2px dashed var(--line);border-radius:12px;background:#fff}
+.chip{background:#fff;border:2px solid var(--navy);color:var(--navy);border-radius:10px;padding:8px 10px;font-weight:700;font-size:14px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;max-width:100%}
+.chip small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.chip.sel{outline:4px solid var(--orange);outline-offset:1px}
+.chip.ok{border-color:var(--green);background:var(--pale-green)}
+.chip.no{border-color:var(--red);background:var(--pale-red)}
+.chip.ghost{position:fixed;pointer-events:none;z-index:999;opacity:.9;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.bins{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+@media (max-width:860px){.bins{grid-template-columns:repeat(2,1fr)}}
+.bin{border-radius:12px;padding:8px;min-height:150px;display:flex;flex-direction:column;gap:6px;border:2px solid var(--line)}
+.bin.hover{border-color:var(--orange)}
+.bin h4{margin:0 0 4px;font-size:15px;text-align:center}
+.bin.d{background:var(--pale-blue)} .bin.d h4{color:#005B87}
+.bin.s{background:var(--pale-orange)} .bin.s h4{color:var(--dorange)}
+.explain{font-size:14px;margin-top:10px}
+.explain li{margin-bottom:4px}
+/* order */
+.slots{display:grid;gap:6px;margin:10px 0}
+.slot{display:flex;gap:10px;align-items:center;min-height:44px;border:2px dashed var(--line);border-radius:10px;padding:6px 10px;background:#fff}
+.slot .num{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;flex:none}
+.slot.filled{border-style:solid;border-color:var(--navy);cursor:pointer}
+.slot.ok{border-color:var(--green);background:var(--pale-green)}
+.slot.no{border-color:var(--red);background:var(--pale-red)}
+.pool{display:grid;gap:6px}
+.pcard{text-align:left;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-weight:700;color:var(--ink)}
+.pcard:disabled{opacity:.25}
+/* quiz */
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;margin:6px 0;font-weight:700;color:var(--ink)}
+.opt .k{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--pale-navy);color:var(--navy);margin-right:8px;font-size:13px}
+.opt.ok{border-color:var(--green);background:var(--pale-green)}
+.opt.no{border-color:var(--red);background:var(--pale-red)}
+.score{font-size:40px;font-weight:900;color:var(--navy)}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---- 2.6/2.7 additions ---- */
+.bins{grid-template-columns:repeat(2,1fr)}
+.bin{min-height:190px}
+.bin.i{background:var(--pale-blue)} .bin.i h4{color:#005B87}
+.bin.e{background:var(--pale-orange)} .bin.e h4{color:var(--dorange)}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:#fff;color:var(--navy);padding:8px 14px;font-weight:700}
+.seg button.on{background:var(--navy);color:#fff}
+.readout4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.rev-bar{position:relative;height:26px;background:var(--pale-navy);border-radius:8px;overflow:hidden;margin-top:6px}
+.rev-bar>span{position:absolute;left:0;top:0;bottom:0;background:var(--blue);transition:width .15s}
+.rev-bar>i{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--orange)}
+.rev-bar.up>span{background:var(--green)} .rev-bar.down>span{background:var(--red)}
+input[type=range]{width:100%;height:36px;accent-color:var(--orange)}
+.slider-ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:-4px}
+.pillrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.note{font-size:13px;color:var(--muted)}
+.formula{background:var(--pale-navy);border-radius:10px;padding:10px 12px;font-weight:900;color:var(--navy);margin:8px 0}
+.inline-q{margin:10px 0 4px;font-weight:700}
+.chart-note{font-size:12px;color:var(--muted);padding:2px 8px 6px}
+
+/* ---- 2.8 additions ---- */
+.bins{grid-template-columns:repeat(2,1fr)}
+.bin{min-height:200px}
+.bin.i{background:var(--pale-green)} .bin.i h4{color:var(--green)}
+.bin.e{background:var(--pale-red)} .bin.e h4{color:var(--red)}
+.bin.over{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,143,28,.25)}
+.bin-drop{display:flex;flex-direction:column;gap:6px;flex:1;min-height:80px}
+.item-card{background:#fff;border:2px solid var(--navy);color:var(--ink);border-radius:10px;padding:8px 10px;font-weight:700;font-size:14px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;max-width:100%;line-height:1.35}
+.bank .item-card{flex:1 1 260px}
+.item-card.dragging{box-shadow:0 10px 24px rgba(0,0,0,.25);opacity:.95;cursor:grabbing}
+.item-card.sel{outline:4px solid var(--orange);outline-offset:1px}
+.item-card.ok{border-color:var(--green);background:#fff}
+.item-card.no{border-color:var(--red);background:var(--pale-red)}
+.item-card.locked{cursor:default}
+.seg button{font-size:14px}
+.orgcard,.r2card{border:2px solid var(--navy);border-radius:12px;padding:14px 16px;background:var(--pale-navy);margin:8px 0 10px}
+.orgcard .nm,.r2card .nm{font-size:20px;font-weight:900;color:var(--navy)}
+.orgcard p,.r2card p{margin:4px 0 0}
+.sectors{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sector{border-radius:12px;padding:10px;min-height:160px;border:2px solid var(--line)}
+.sector h4{margin:0;font-size:15px}
+.sector small{color:var(--muted);font-size:12px;display:block;margin-bottom:6px}
+.sector.priv{background:var(--pale-orange)} .sector.priv h4{color:var(--dorange)}
+.sector.pub{background:var(--pale-blue)} .sector.pub h4{color:#005B87}
+.pill{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700;margin:2px 2px 0 0}
+.keyrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.keyrow .k{font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px}
+.k5{background:#CFE8D6;color:#11592A}.k4{background:#DDEFD0;color:#3D6B12}.k3{background:#FFF1C9;color:#7A5A00}.k2{background:#FFE0C2;color:#8A4300}.k1{background:#F8D3D8;color:#8A0F22}
+.cty{border:2px solid var(--navy);border-radius:12px;padding:12px 14px;background:var(--pale-navy);margin-bottom:10px}
+.cty .nm{font-size:20px;font-weight:900;color:var(--navy)}
+.cty .nums{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.cty .nums div{background:#fff;border-radius:8px;padding:6px 8px;text-align:center}
+.cty .nums small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.cty .nums span{font-weight:900;color:var(--navy);font-size:18px}
+.catbtns{display:flex;flex-wrap:wrap;gap:6px}
+.catbtns .choice{min-width:0;padding:8px 10px;font-size:14px}
+.think-q{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.think-q:first-child{border-top:0;margin-top:0;padding-top:0}
+.think-q textarea{width:100%;min-height:70px;font-family:inherit;font-size:15px;border:2px solid var(--line);border-radius:10px;padding:8px 10px}
+.think-q textarea:focus{outline:none;border-color:var(--blue)}
+.think-q .hint{font-size:13px;color:var(--muted)}
+.chk{background:var(--pale-blue);border-radius:10px;padding:10px 12px;margin-top:8px}
+.chk p{margin:0 0 6px;font-weight:700}
+.chk .row .choice{min-width:0;font-size:14px;text-align:left}
+.slot .txt{flex:1}
+.conn{background:#FFE7C7;color:var(--dorange);padding:0 3px;border-radius:4px}
+.model{background:var(--pale-green);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.case.done{border-color:var(--green)}
+.case.done::after{content:" ✓";color:var(--green)}
+.case.on.done::after{color:#9FE0B2}
+.qmeta{font-size:13px;color:var(--muted);margin-bottom:4px}
+@media (max-width:620px){.sectors{grid-template-columns:1fr}.bins{grid-template-columns:1fr}}
+
+#labB{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+@media (max-width:860px){#labB{grid-template-columns:1fr}}
+
+/* ---- 2.9 additions ---- */
+.bins.bins4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:980px){.bins.bins4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.bins.bins4{grid-template-columns:1fr}}
+.bin.pg{background:var(--pale-blue)} .bin.pg h4{color:#005B87}
+.bin.mg{background:var(--pale-green)} .bin.mg h4{color:var(--green)}
+.bin.dg{background:var(--pale-red)} .bin.dg h4{color:var(--red)}
+.bin.mo{background:var(--pale-orange)} .bin.mo h4{color:var(--dorange)}
+.bin h4 small{font-weight:400;font-size:12px;color:var(--muted)}
+.keyrow .kp{background:#D5DEEC;color:#002F6C}
+.keyrow .kx{background:#FFE0C2;color:#8A4300}
+.keyrow .kf{background:#CFE8F6;color:#005B87}
+.keyrow .kb{background:#CFE8D6;color:#11592A}
+.keyrow .kprice{background:#F8D3D8;color:#8A0F22}
+.sortrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:var(--pale-navy);margin:6px 0}
+.sortrow .txt{flex:1 1 100%;font-weight:700;font-size:15px}
+.sortrow .choice{min-width:0;padding:6px 10px;font-size:14px}
+.sortrow.ok{background:var(--pale-green)}
+.verdict{font-size:20px;font-weight:900;padding:8px 12px;border-radius:10px;text-align:center;margin-top:8px}
+.verdict.burn{background:#FFE0C2;color:#8A4300}
+.verdict.fresh{background:#CFE8D6;color:#11592A}
+.verdict.buy{background:#CFE8D6;color:#11592A}
+.verdict.nobuy{background:#F8D3D8;color:#8A0F22}
+.sl-label{display:flex;justify-content:space-between;font-weight:700;color:var(--navy);margin-top:8px}
+.sl-label span:last-child{font-size:20px;font-weight:900}
+.task{border:2px dashed var(--line);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:15px}
+.task.done{border-style:solid;border-color:var(--green);background:var(--pale-green)}
+.task .tk{font-weight:900;color:var(--orange);margin-right:6px}
+.task.done .tk{color:var(--green)}
+.calc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:700;font-size:17px;color:var(--navy);margin:6px 0}
+.calc .box{background:#fff;border:2px solid var(--line);border-radius:8px;padding:4px 10px;min-width:70px;text-align:center}
+.calc .box.p{border-color:#7F95B8}.calc .box.x{border-color:var(--orange)}.calc .box.b{border-color:var(--green)}
+.testq{background:var(--pale-blue);border-radius:10px;padding:10px 12px;margin-top:8px}
+.testq p{margin:0 0 6px;font-weight:700}
+.testq .row .choice{min-width:0;font-size:14px;text-align:left}
+
+.lab>.card:last-child{position:sticky;top:52px;align-self:start}
+@media (max-width:860px){.lab>.card:last-child{position:static}}
+
+/* ---- 2.10 additions ---- */
+.bins.bins5{grid-template-columns:repeat(5,1fr)}
+@media (max-width:1100px){.bins.bins5{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.bins.bins5{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.bins.bins5{grid-template-columns:1fr}}
+.bins5 .bin{min-height:170px}
+.bin.c1{background:#E6F3FA} .bin.c1 h4{color:#005B87}
+.bin.c2{background:#FFF1E2} .bin.c2 h4{color:#B85C00}
+.bin.c3{background:#FBEAEC} .bin.c3 h4{color:#C8102E}
+.bin.c4{background:#E9F5EC} .bin.c4 h4{color:#1B7F3B}
+.bin.c5{background:#E8EDF4} .bin.c5 h4{color:#002F6C}
+.bins5 .item-card{font-size:13px}
+.tl.red{border-left-color:var(--red);background:var(--pale-red)}
+.tl.blue{border-left-color:var(--blue);background:var(--pale-blue)}
+.timeline.t3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:860px){.timeline.t3{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.timeline.t3{grid-template-columns:1fr}}
+.narrow{max-width:720px}
+.tl .when{display:block;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--dorange)}
+.tl.red .when{color:var(--red)} .tl.blue .when{color:#005B87}
+.adv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+@media (max-width:620px){.adv{grid-template-columns:1fr}}
+.adv>div{border-radius:10px;padding:10px 12px}
+.adv .plus{background:var(--pale-green);border-left:5px solid var(--green)}
+.adv .minus{background:var(--pale-red);border-left:5px solid var(--red)}
+.adv h4{margin:0 0 4px;font-size:15px}
+.adv ul{margin:0;padding-left:18px;font-size:15px}
+.toolpick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ctl{background:var(--pale-navy);border-radius:10px;padding:10px 12px;margin-top:8px}
+.numbox{background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:15px}
+.numbox b{color:var(--navy)}
+.legend-dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brandrow">
+      <div class="logo-tile"><img src="data:image/png;base64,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" alt="SISB School Nonthaburi"></div>
+      <div>
+        <div class="kicker">IGCSE Economics 0455 · Unit 2 · Topic 2.10</div>
+        <h1>Mixed Economic System</h1>
+      </div>
+    </div>
+    <p class="sub">When the government steps into markets: price controls, taxes, subsidies, rules, ownership and quotas. Textbook Chapter 14, pp. 67–78.</p>
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-tab="0" id="t0"><span class="n">1</span>The problem</button>
+      <button class="tab" data-tab="1" id="t1"><span class="n">2</span>Intervention Lab</button>
+      <button class="tab" data-tab="2" id="t2"><span class="n">3</span>Sort it</button>
+      <button class="tab" data-tab="3" id="t3"><span class="n">4</span>Order it</button>
+      <button class="tab" data-tab="4" id="t4"><span class="n">5</span>Quick quiz</button>
+    </nav>
+  </div>
+</header>
+<div class="progress"><div class="wrap"><span id="progTxt">0 / 5 activities</span><div class="bar"><span id="progBar"></span></div></div></div>
+
+<main class="wrap">
+<!-- ============ TAB 1: THE PROBLEM ============ -->
+<section class="panel on" id="p0">
+  <div class="card">
+    <span class="badge b-th">Thailand · 2026</span>
+    <h2>The diesel queue</h2>
+    <p class="lead">Trucks, buses, vans, fishing boats and tractors in Thailand run on diesel. In March 2026 the price of oil shot up around the world.</p>
+    <div class="timeline t3">
+      <div class="tl"><span class="when">27 Feb 2026</span>The government's Oil Fuel Fund pays just <strong>฿0.74</strong> a litre to keep diesel cheap.</div>
+      <div class="tl red"><span class="when">28 Feb – 3 Mar</span>War in the Middle East. World oil prices jump. <strong>Shell</strong> and <strong>Caltex</strong> raise their diesel prices and drivers rush to fill up.</div>
+      <div class="tl blue"><span class="when">3 Mar</span>The government orders every seller to freeze diesel at <strong>฿29.94</strong> a litre. By 11 March the fund is paying <strong>฿16.97</strong> a litre to hold the price.</div>
+      <div class="tl red"><span class="when">16–18 Mar</span>Pumps run dry from Bangkok to Chiang Rai. Some stations sell no more than <strong>฿500–600</strong> of fuel to each driver.</div>
+      <div class="tl"><span class="when">24 Mar – 5 Apr</span>The price control ends. Diesel (B7) reaches <strong>฿50.54</strong> a litre on 5 April.</div>
+      <div class="tl blue"><span class="when">18 Oct 2026</span>After months of support, the Oil Fuel Fund is <strong>฿103.6 billion</strong> in deficit (it owes money).</div>
+    </div>
+    <div class="chartbox narrow"><div id="dieselChart"></div><div class="chart-note">Retail price of diesel in Thailand, baht per litre, on four dates in 2026.</div></div>
+    <p class="note">Sources: The Nation (4, 12, 17 Mar, 4 Apr, 22 Oct 2026); AFP via The Star (18 Mar 2026); Thairath (18 Mar 2026); Free Malaysia Today (24 Mar 2026).</p>
+  </div>
+
+  <div class="card">
+    <h3>Think first</h3>
+    <p class="lead">Write your own answer before you look. There are no definitions yet. That is the point.</p>
+    <div id="think"></div>
+  </div>
+
+  <div class="card" id="nameCard" style="display:none">
+    <h3>Now it has a name</h3>
+    <p>In Thailand, private firms such as Shell and Caltex set prices to make a profit. But the government can step in: it froze the price, paid money from the Oil Fuel Fund, and PTT (a state enterprise) and Bangchak kept selling at the lower price. Thailand uses <strong>both</strong> the market and the government.</p>
+    <div class="formula">A mixed economic system is a combination of government-controlled resource allocation and a market economic system (p. 67).</div>
+    <div class="adv">
+      <div class="plus"><h4>Advantages (p. 67)</h4><ul><li>"The best of both": the government provides necessary services for everyone.</li><li>Most other goods are sold in competitive markets, so there is choice.</li><li>Firms and workers still have incentives to work hard, invest and save.</li></ul></div>
+      <div class="minus"><h4>Disadvantages (p. 67)</h4><ul><li>Private firms still charge high prices to make a profit (e.g. private hospitals and schools).</li><li>Government services must be paid for with taxes, so there is an opportunity cost.</li></ul></div>
+    </div>
+    <p class="inline-q">Quick check: tap the right answer.</p>
+    <div id="checks"></div>
+    <div class="fb" id="checkFb"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" id="toLab" style="display:none">Go to the Intervention Lab →</button></div>
+  </div>
+</section>
+
+<!-- ============ TAB 2: LAB ============ -->
+<section class="panel" id="p1">
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div><h2 style="margin:0">Intervention Lab</h2><p class="lead" style="margin:0">Two missions. Finish both to complete the activity. Numbers in the diagrams are illustrative unless they say "real".</p></div>
+      <div class="seg" id="modeSeg"><button class="on" id="modeA">1 · Price controls</button><button id="modeB">2 · Shift tools</button></div>
+    </div>
+    <div class="missions">
+      <div class="mi" id="m1"><span class="tick">✓</span><span id="m1t">Mission 1: a maximum price (diesel) and a minimum price (rice): 0 of 2 done</span></div>
+      <div class="mi" id="m2"><span class="tick">✓</span><span id="m2t">Mission 2: tax, subsidy, rules and education: 0 of 4 done</span></div>
+    </div>
+  </div>
+
+  <div id="labA" class="lab">
+    <div class="card" style="margin:0">
+      <div class="cases" id="pcPick"></div>
+      <div class="steps" id="aSteps"><div class="st on">1 Market</div><div class="st">2 Control</div><div class="st">3 Calculate</div><div class="st">4 Test</div><div class="st">5 Real life</div></div>
+      <div class="orgcard" id="pcCard"></div>
+      <div class="steptext" id="aBody"></div>
+    </div>
+    <div class="card" style="margin:0">
+      <h3 id="aChartTitle">The market</h3>
+      <div class="chartbox"><div id="aChart"></div></div>
+      <div class="readout" id="aRead"></div>
+      <div class="ctl" id="aCtl" style="display:none">
+        <div class="sl-label"><span id="aSlName">Maximum price</span><span id="aSlVal"></span></div>
+        <input type="range" id="aSlider" aria-label="Set the controlled price">
+        <div class="slider-ticks" id="aTicks"></div>
+      </div>
+      <div class="fact" id="aFact" style="display:none"></div>
+    </div>
+  </div>
+
+  <div id="labB" class="lab" style="display:none">
+    <div class="card" style="margin:0">
+      <div class="cases" id="toolPick"></div>
+      <div class="steps" id="bSteps"><div class="st on">1 Which curve?</div><div class="st">2 Which way?</div><div class="st">3 Price and quantity</div><div class="st">4 Numbers</div></div>
+      <div class="orgcard" id="toolCard"></div>
+      <div class="steptext" id="bBody"></div>
+    </div>
+    <div class="card" style="margin:0">
+      <h3 id="bChartTitle">The market</h3>
+      <div class="chartbox"><div id="bChart"></div></div>
+      <div class="keyrow"><span class="k kp">Before</span><span class="k kx">After the government acts</span></div>
+      <div class="fact" id="bFact" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TAB 3: SORT ============ -->
+<section class="panel" id="p2">
+  <div class="card">
+    <h2>Sort it</h2>
+    <div id="sortR1">
+      <p class="lead"><strong>Round 1. Tools that change prices and what people buy.</strong> Drag each card into a box, or tap a card and then tap a box.</p>
+      <div class="bank drop-pool" id="bank1"></div>
+      <div class="bins bins5" id="bins1">
+        <div class="bin c1" data-bin="MAX"><h4>MAXIMUM PRICE<br><small>Set below equilibrium</small></h4><div class="bin-drop"></div></div>
+        <div class="bin c2" data-bin="MIN"><h4>MINIMUM PRICE<br><small>Set above equilibrium</small></h4><div class="bin-drop"></div></div>
+        <div class="bin c3" data-bin="TAX"><h4>INDIRECT TAX<br><small>Added to the price of a good</small></h4><div class="bin-drop"></div></div>
+        <div class="bin c4" data-bin="SUB"><h4>SUBSIDY<br><small>Government money to lower costs</small></h4><div class="bin-drop"></div></div>
+        <div class="bin c5" data-bin="REG"><h4>RULES &amp; REGULATIONS<br><small>Laws on who, where, when</small></h4><div class="bin-drop"></div></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn primary" id="sort1Check">Check</button><button class="btn" id="sort1Reset">Shuffle and restart</button></div>
+      <div class="fb" id="sort1Fb"></div>
+    </div>
+    <div id="sortR2" style="display:none">
+      <p class="lead"><strong>Round 2. Tools that change ownership, provision and amounts.</strong> Drag or tap, as before.</p>
+      <div class="bank drop-pool" id="bank2"></div>
+      <div class="bins bins5" id="bins2">
+        <div class="bin c1" data-bin="EDU"><h4>EDUCATION &amp; ADVERTISING<br><small>Change what people know</small></h4><div class="bin-drop"></div></div>
+        <div class="bin c2" data-bin="PRI"><h4>PRIVATISATION<br><small>Public sector → private sector</small></h4><div class="bin-drop"></div></div>
+        <div class="bin c3" data-bin="NAT"><h4>NATIONALISATION<br><small>Private sector → public sector</small></h4><div class="bin-drop"></div></div>
+        <div class="bin c4" data-bin="DIR"><h4>DIRECT PROVISION<br><small>Free or cheap from the government</small></h4><div class="bin-drop"></div></div>
+        <div class="bin c5" data-bin="QUO"><h4>QUOTA<br><small>A limit on the quantity</small></h4><div class="bin-drop"></div></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn primary" id="sort2Check">Check</button><button class="btn" id="sort2Reset">Shuffle and restart</button></div>
+      <div class="fb" id="sort2Fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TAB 4: ORDER ============ -->
+<section class="panel" id="p3">
+  <div class="card">
+    <h2>Order it</h2>
+    <p class="lead">Build the chain of reasoning: cause → effect → effect → outcome. Tap the sentences in the right order. Tap a placed sentence to send it back. Finish all three chains.</p>
+    <div class="cases" id="storyPick"></div>
+    <div class="slots" id="slots"></div>
+    <div class="pool" id="pool"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" id="orderCheck">Check order</button><button class="btn" id="orderReset">Start again</button></div>
+    <div class="fb" id="orderFb"></div>
+  </div>
+</section>
+
+<!-- ============ TAB 5: QUIZ ============ -->
+<section class="panel" id="p4"><div class="card" id="quizCard"></div></section>
+</main>
+<footer>SISB Nonthaburi · Humanities · IGCSE Economics 2.10 Mixed Economic System</footer>
+
+<script>
+/* ---------------- utilities ---------------- */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function track(activity, detail) {
+  try {
+    const T = window.SISB_TRACKER;
+    if (T && typeof T.log === 'function') T.log('2.10', '2.10 Mixed Economic System · ' + activity, detail);
+  } catch (e) { /* tracker unavailable – activity still works */ }
+}
+const done = { problem: false, lab: false, sort: false, order: false, quiz: false };
+function markDone(key, tabId, activity, detail) {
+  if (done[key]) return;
+  done[key] = true;
+  const t = document.getElementById(tabId); if (t) t.classList.add('done');
+  const n = Object.values(done).filter(Boolean).length;
+  $('#progTxt').textContent = n + ' / 5 activities';
+  $('#progBar').style.width = (n * 20) + '%';
+  track(activity, detail);
+}
+function goTab(i) {
+  $$('.tab').forEach((t, k) => t.classList.toggle('on', k === i));
+  $$('.panel').forEach((p, k) => p.classList.toggle('on', k === i));
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+}
+$$('.tab').forEach((t) => t.addEventListener('click', () => goTab(+t.dataset.tab)));
+function fb(el, type, html) { el.className = 'fb show ' + type; el.innerHTML = html; }
+const NS = 'http://www.w3.org/2000/svg';
+function svgEl(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function svgText(parent, x, y, txt, attrs = {}) { const t = svgEl('text', Object.assign({ x, y, 'font-family': 'Lato, sans-serif', 'font-size': 13, fill: '#1F2937' }, attrs), parent); t.textContent = txt; return t; }
+const baht = (v) => '฿' + v.toLocaleString('en-US');
+function mcq(parent, q, opts, k, ok, no, onRight, cls = 'chk') {
+  const d = document.createElement('div'); d.className = cls;
+  d.innerHTML = `<p>${q}</p><div class="row"></div><div class="fb"></div>`;
+  let solved = false;
+  opts.forEach((o, j) => {
+    const b = document.createElement('button'); b.className = 'choice'; b.innerHTML = o;
+    b.addEventListener('click', () => {
+      if (solved) return;
+      if (j === k) { solved = true; b.classList.add('ok'); fb($('.fb', d), 'ok', ok); if (onRight) onRight(); }
+      else { b.classList.add('no'); fb($('.fb', d), 'no', no); }
+    });
+    $('.row', d).appendChild(b);
+  });
+  parent.appendChild(d);
+  return d;
+}
+function setSteps(id, n) { $$('#' + id + ' .st').forEach((s, k) => { s.className = 'st' + (k < n ? ' done' : k === n ? ' on' : ''); }); }
+
+/* ================= TAB 1: THE PROBLEM ================= */
+(function dieselChart() {
+  const data = [['27 Feb', 29.94, '#1B7F3B', 'before the war'], ['3–17 Mar', 29.94, '#008BCC', 'price frozen'], ['5 Apr', 50.54, '#C8102E', 'control ended'], ['11 Nov', 40.79, '#FF8F1C', 'standard diesel, PTT and Bangchak']];
+  const W = 640, H = 190, L = 90, R = 220, top = 8, rowH = 44;
+  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': 'Bar chart of the diesel price in Thailand in 2026: 29.94 baht in February and early March, 50.54 baht on 5 April and 40.79 baht on 11 November' });
+  data.forEach(([n, v, c, note], i) => {
+    const y = top + i * rowH;
+    svgText(svg, L - 8, y + 22, n, { 'text-anchor': 'end', 'font-weight': 700, fill: '#002F6C', 'font-size': 14 });
+    const w = (W - L - R) * v / 52;
+    svgEl('rect', { x: L, y: y + 6, width: w, height: 26, rx: 5, fill: c }, svg);
+    svgText(svg, L + w + 6, y + 24, '฿' + v.toFixed(2), { 'font-weight': 900, fill: '#002F6C', 'font-size': 14 });
+    svgText(svg, L + w + 70, y + 24, note, { fill: '#6B7280', 'font-size': 12 });
+  });
+  $('#dieselChart').appendChild(svg);
+})();
+
+const THINK = [
+  ['On 3 March, Shell and Caltex raised their diesel prices because oil had become more expensive. Who made that decision: the market or the government?',
+   'The <strong>market</strong>. Private firms reacted to a higher world price, as the price mechanism predicts. Nobody told them to: the profit motive did.'],
+  ['The same day, the government ordered every seller to freeze diesel at ฿29.94. Why might a government want to do that?',
+   'Diesel moves food, goods and people. A sudden jump would raise bus fares, food prices and farm costs, and hurt people on low incomes most. The government wanted to protect consumers and keep prices stable.'],
+  ['Two weeks later many pumps were empty and some stations sold only ฿500–600 of fuel to each driver. What went wrong?',
+   'At the low, frozen price, people wanted to buy <strong>more</strong> diesel than sellers could supply (and some drivers bought extra to store). Quantity demanded was greater than quantity supplied: a <strong>shortage</strong>. Queues and limits decided who got the fuel, not the price.'],
+];
+const thinkEl = $('#think');
+let thinkSeen = 0;
+THINK.forEach(([q, a], i) => {
+  const d = document.createElement('div'); d.className = 'think-q';
+  d.innerHTML = `<p style="margin:0 0 6px"><strong>${i + 1}. ${q}</strong></p>
+    <textarea aria-label="Your answer to question ${i + 1}" placeholder="Write at least 6 words…"></textarea>
+    <div class="row" style="margin-top:6px"><button class="btn sm" disabled>Compare with an economist</button><span class="hint">Write at least 6 words first</span></div>
+    <div class="fb info">${a}</div>`;
+  const ta = $('textarea', d), b = $('button', d), f = $('.fb', d);
+  ta.addEventListener('input', () => { b.disabled = ta.value.trim().split(/\s+/).filter(Boolean).length < 6; $('.hint', d).style.visibility = b.disabled ? 'visible' : 'hidden'; });
+  b.addEventListener('click', () => {
+    if (f.classList.contains('show')) return;
+    f.classList.add('show'); thinkSeen++;
+    if (thinkSeen === THINK.length) { $('#nameCard').style.display = 'block'; $('#nameCard').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); }
+  });
+  thinkEl.appendChild(d);
+});
+
+const CHECKS = [
+  ['Private firms sell diesel, but the government can freeze its price. What kind of economic system is this?', ['A mixed economic system', 'A market economic system'], 0,
+   'Right: both the market and the government allocate resources.', 'Not quite. In a pure market system the government would not set the price.'],
+  ['Which is an <em>advantage</em> of a mixed economic system?', ['The government provides necessary services for everyone, and most other goods are sold in competitive markets', 'Nobody has to pay any taxes'], 0,
+   'Right: "the best of both" (p. 67).', 'Not quite. Government services are paid for with taxes.'],
+  ['Which is a <em>disadvantage</em> of a mixed economic system?', ['Firms have no profit motive', 'Public services must be paid for with taxes, so there is an opportunity cost'], 1,
+   'Right: taxpayers and the government give up other things (p. 67).', 'Not quite. The private sector still has a profit motive in a mixed economy.'],
+  ['By October 2026 the Oil Fuel Fund was ฿103.6 billion in deficit. What is the opportunity cost of holding diesel prices down?', ['Nothing, because the fund\'s money is free', 'The next best thing that money could have paid for, such as hospitals or schools'], 1,
+   'Right: the money has to be repaid, so something else is given up.', 'Not quite. The money is borrowed and must be paid back.'],
+];
+let checksRight = 0;
+CHECKS.forEach(([q, opts, k, ok, no]) => mcq($('#checks'), q, opts, k, ok, no, () => { checksRight++; if (checksRight === CHECKS.length) finishProblem(); }));
+function finishProblem() {
+  fb($('#checkFb'), 'ok', '<strong>All four correct.</strong> Next: see what happens when the government controls a price, in the Intervention Lab.');
+  $('#toLab').style.display = 'inline-block';
+  markDone('problem', 't0', 'The problem', 'Think first 3/3; checks 4/4');
+}
+$('#toLab').addEventListener('click', () => goTab(1));
+
+/* ================= SUPPLY AND DEMAND CHART ================= */
+/* cfg: pMin,pMax,qMin,qMax, D:[a,b] => Qd = a - b*P ; S:[c,d] => Qs = c + d*P (in chart units)
+   opts: ctrl (price), ctrlLabel, showEq, pFmt, qFmt, pTicks, qTicks, pLabel, qLabel, oldD, oldS */
+function sdChart(el, cfg, o = {}) {
+  el.innerHTML = '';
+  const W = 520, H = 360, L = 74, R = 24, T = 18, B = 52;
+  const px = (q) => L + (q - cfg.qMin) / (cfg.qMax - cfg.qMin) * (W - L - R);
+  const py = (p) => H - B - (p - cfg.pMin) / (cfg.pMax - cfg.pMin) * (H - T - B);
+  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': o.aria || 'Demand and supply diagram' });
+  // grid + ticks
+  (cfg.pTicks || []).forEach((p) => { svgEl('line', { x1: L, x2: W - R, y1: py(p), y2: py(p), stroke: '#EEF2F7' }, svg); svgText(svg, L - 8, py(p) + 4, cfg.pFmt ? cfg.pFmt(p) : p, { 'text-anchor': 'end', 'font-size': 12, fill: '#6B7280' }); });
+  (cfg.qTicks || []).forEach((q) => { svgEl('line', { y1: T, y2: H - B, x1: px(q), x2: px(q), stroke: '#EEF2F7' }, svg); svgText(svg, px(q), H - B + 18, cfg.qFmt ? cfg.qFmt(q) : q, { 'text-anchor': 'middle', 'font-size': 12, fill: '#6B7280' }); });
+  svgEl('line', { x1: L, y1: T, x2: L, y2: H - B, stroke: '#1F2937', 'stroke-width': 2 }, svg);
+  svgEl('line', { x1: L, y1: H - B, x2: W - R, y2: H - B, stroke: '#1F2937', 'stroke-width': 2 }, svg);
+  svgText(svg, 14, (T + H - B) / 2, cfg.pLabel || 'Price', { transform: `rotate(-90 14 ${(T + H - B) / 2})`, 'text-anchor': 'middle', 'font-weight': 700, fill: '#002F6C' });
+  svgText(svg, (L + W - R) / 2, H - 10, cfg.qLabel || 'Quantity', { 'text-anchor': 'middle', 'font-weight': 700, fill: '#002F6C' });
+  const clip = svgEl('clipPath', { id: 'clip' + el.id }, svgEl('defs', {}, svg));
+  svgEl('rect', { x: L, y: T, width: W - L - R, height: H - T - B }, clip);
+  const g = svgEl('g', { 'clip-path': `url(#clip${el.id})` }, svg);
+  function line(curve, isD, col, w, dash, label) {
+    const [a, b] = curve;
+    const Q = (p) => isD ? a - b * p : a + b * p;
+    const p1 = cfg.pMin, p2 = cfg.pMax;
+    const at = { x1: px(Q(p1)), y1: py(p1), x2: px(Q(p2)), y2: py(p2), stroke: col, 'stroke-width': w, 'stroke-linecap': 'round' };
+    if (dash) at['stroke-dasharray'] = dash;
+    svgEl('line', at, g);
+    if (label) {
+      // label near the upper end inside the plot
+      let p = isD ? cfg.pMax - (cfg.pMax - cfg.pMin) * 0.08 : cfg.pMax - (cfg.pMax - cfg.pMin) * 0.06;
+      let q = Q(p);
+      if (q > cfg.qMax) { q = cfg.qMax - (cfg.qMax - cfg.qMin) * 0.04; p = isD ? (a - q) / b : (q - a) / b; }
+      if (q < cfg.qMin) { q = cfg.qMin + (cfg.qMax - cfg.qMin) * 0.04; p = isD ? (a - q) / b : (q - a) / b; }
+      svgText(svg, px(q) + (isD ? -18 : 8), py(p) + 4, label, { 'font-weight': 900, fill: col, 'font-size': 15 });
+    }
+  }
+  if (o.oldD) line(o.oldD, true, '#9DB0C9', 3, '6 5', o.oldDLabel || 'D');
+  if (o.oldS) line(o.oldS, false, '#9DB0C9', 3, '6 5', o.oldSLabel || 'S');
+  line(cfg.D, true, o.newD ? '#FF8F1C' : '#008BCC', 3.5, null, o.dLabel || 'D');
+  line(cfg.S, false, o.newS ? '#FF8F1C' : '#002F6C', 3.5, null, o.sLabel || 'S');
+  const eqP = (cfg.D[0] - cfg.S[0]) / (cfg.D[1] + cfg.S[1]);
+  const eqQ = cfg.D[0] - cfg.D[1] * eqP;
+  const dash = (x1, y1, x2, y2, col = '#6B7280') => svgEl('line', { x1, y1, x2, y2, stroke: col, 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }, svg);
+  if (o.showEq) {
+    dash(L, py(eqP), px(eqQ), py(eqP)); dash(px(eqQ), py(eqP), px(eqQ), H - B);
+    svgEl('circle', { cx: px(eqQ), cy: py(eqP), r: 6, fill: '#1B7F3B' }, svg);
+    if (o.eqText) svgText(svg, px(eqQ) + 10, py(eqP) - 8, o.eqText, { 'font-weight': 900, fill: '#1B7F3B', 'font-size': 13 });
+  }
+  if (o.oldEq) {
+    const [op, oq] = o.oldEq;
+    dash(L, py(op), px(oq), py(op), '#9DB0C9'); dash(px(oq), py(op), px(oq), H - B, '#9DB0C9');
+    svgEl('circle', { cx: px(oq), cy: py(op), r: 5, fill: '#9DB0C9' }, svg);
+    if (o.marks) {
+      svgText(svg, L - 8, py(op) + 4, 'P1', { 'text-anchor': 'end', 'font-weight': 900, fill: '#6B7280', 'font-size': 13 });
+      svgText(svg, px(oq), H - B + 18, 'Q1', { 'text-anchor': 'middle', 'font-weight': 900, fill: '#6B7280', 'font-size': 13 });
+      svgText(svg, L - 8, py(eqP) + 4, 'P2', { 'text-anchor': 'end', 'font-weight': 900, fill: '#B85C00', 'font-size': 13 });
+      svgText(svg, px(eqQ), H - B + 34, 'Q2', { 'text-anchor': 'middle', 'font-weight': 900, fill: '#B85C00', 'font-size': 13 });
+    }
+  }
+  if (o.arrow) { // shift arrow
+    const [x1, y1, x2, y2] = o.arrow.map((v, i) => i % 2 ? py(v) : px(v));
+    const m = svgEl('marker', { id: 'ar' + el.id, viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto' }, svgEl('defs', {}, svg));
+    svgEl('path', { d: 'M0,0 L10,5 L0,10 z', fill: '#FF8F1C' }, m);
+    svgEl('line', { x1, y1, x2, y2, stroke: '#FF8F1C', 'stroke-width': 3, 'marker-end': `url(#ar${el.id})` }, svg);
+  }
+  let res = { eqP, eqQ };
+  if (o.ctrl !== undefined) {
+    const pc = o.ctrl;
+    const qd = cfg.D[0] - cfg.D[1] * pc, qs = cfg.S[0] + cfg.S[1] * pc;
+    const y = py(pc);
+    svgEl('line', { x1: L, x2: W - R, y1: y, y2: y, stroke: '#C8102E', 'stroke-width': 3 }, svg);
+    svgText(svg, W - R - 4, o.kind === 'min' ? y + 17 : y - 7, o.ctrlLabel || 'Controlled price', { 'text-anchor': 'end', 'font-weight': 900, fill: '#C8102E', 'font-size': 13 });
+    const effective = o.kind === 'max' ? pc < eqP - 1e-9 : pc > eqP + 1e-9;
+    if (effective) {
+      dash(px(qd), y, px(qd), H - B, '#008BCC'); dash(px(qs), y, px(qs), H - B, '#002F6C');
+      const xa = Math.min(px(qd), px(qs)), xb = Math.max(px(qd), px(qs));
+      svgEl('rect', { x: xa, y: y + (o.kind === 'max' ? 4 : -22), width: xb - xa, height: 18, fill: o.kind === 'max' ? '#FBEAEC' : '#FFF1E2', stroke: '#C8102E', 'stroke-width': 1 }, svg);
+      svgText(svg, (xa + xb) / 2, y + (o.kind === 'max' ? 17 : -9), (o.kind === 'max' ? 'Shortage ' : 'Surplus ') + (cfg.qFmt ? cfg.qFmt(Math.abs(qd - qs)) : Math.abs(qd - qs)), { 'text-anchor': 'middle', 'font-weight': 900, fill: '#C8102E', 'font-size': 12 });
+      svgEl('circle', { cx: px(qd), cy: y, r: 5, fill: '#008BCC' }, svg);
+      svgEl('circle', { cx: px(qs), cy: y, r: 5, fill: '#002F6C' }, svg);
+    }
+    res = Object.assign(res, { qd, qs, effective });
+  }
+  el.appendChild(svg);
+  return res;
+}
+
+/* ================= TAB 2: LAB ================= */
+let m1Done = new Set(), m2Done = new Set();
+function setMode(b) {
+  $('#modeA').classList.toggle('on', !b); $('#modeB').classList.toggle('on', b);
+  $('#labA').style.display = b ? 'none' : ''; $('#labB').style.display = b ? '' : 'none';
+}
+$('#modeA').addEventListener('click', () => setMode(false));
+$('#modeB').addEventListener('click', () => setMode(true));
+function labCheck() {
+  $('#m1t').textContent = `Mission 1: a maximum price (diesel) and a minimum price (rice): ${m1Done.size} of 2 done`;
+  $('#m2t').textContent = `Mission 2: tax, subsidy, rules and education: ${m2Done.size} of 4 done`;
+  $('#m1').classList.toggle('done', m1Done.size === 2); $('#m2').classList.toggle('done', m2Done.size === 4);
+  if (m1Done.size === 2 && m2Done.size === 4) markDone('lab', 't1', 'Intervention Lab', 'Price controls 2/2; shift tools 4/4');
+}
+
+/* ---- Mission 1: price controls ---- */
+/* Diesel (illustrative): Qd = 130 - P, Qs = 30 + P (million litres a day) → equilibrium ฿50, 80 m litres.
+   Rice (illustrative): P in ฿ thousand per tonne; Qd = 35 - P, Qs = 15 + P (million tonnes) → equilibrium ฿10,000, 25 m tonnes. */
+const PC = [
+  { id: 'diesel', name: 'Maximum price · diesel', kind: 'max',
+    card: '<div class="nm">Diesel in Thailand</div><p>Illustrative market for one day. The real price control in March 2026 was ฿29.94 a litre; here we round it to ฿30.</p>',
+    cfg: { pMin: 20, pMax: 70, qMin: 40, qMax: 120, D: [130, 1], S: [30, 1], pTicks: [20, 30, 40, 50, 60, 70], qTicks: [40, 60, 80, 100, 120], pFmt: (p) => '฿' + p, qFmt: (q) => Math.round(q) + 'm', pLabel: 'Price of diesel (฿ per litre)', qLabel: 'Quantity (million litres a day)' },
+    slider: { min: 25, max: 65, step: 1, start: 60, target: 30, test: 60, label: 'Maximum price', fmt: (v) => '฿' + v },
+    eqQ: ['฿40', '฿50', '฿60'], eqK: 1, eqOk: 'Right: the curves cross at <strong>฿50</strong> a litre and <strong>80 million litres</strong> a day.',
+    gapOpts: ['20 million litres', '40 million litres', '60 million litres', '100 million litres'], gapK: 1,
+    gapOk: 'Right: 100 − 60 = <strong>40 million litres a day</strong> of excess demand. That is a <strong>shortage</strong>.',
+    testQ: 'Now move the maximum price to <strong>฿60</strong>, above the equilibrium price. What happens?',
+    testOpts: ['Nothing: the market price of ฿50 is already below ฿60', 'A bigger shortage', 'A surplus'], testK: 0,
+    testOk: 'Right. A maximum price only works if it is set <strong>below</strong> the equilibrium price. At ฿60 the market simply stays at ฿50.',
+    term: 'A <strong>maximum price</strong> is a price set by the government <strong>below</strong> the market equilibrium price, to make a product more affordable (p. 68).',
+    real: '<strong>Real life, March 2026.</strong> The government held diesel at ฿29.94, and the Oil Fuel Fund paid up to <strong>฿21.89</strong> a litre to the sellers (1 April). Even so, pumps ran dry and some stations sold only <strong>฿500–600</strong> of fuel to each driver. The textbook warns that shortages can also create <strong>unofficial or parallel markets</strong> (p. 69).',
+    realQ: 'Some stations limited each driver to ฿600 of diesel. Why did they need a limit?', realOpts: ['Because at the low price, quantity demanded was greater than quantity supplied', 'Because there was a surplus of diesel', 'Because demand for diesel had fallen'], realK: 0,
+    realOk: 'Right. When price is not allowed to rise, something else must decide who gets the product: queues, limits or luck.' },
+  { id: 'rice', name: 'Minimum price · rice', kind: 'min',
+    card: '<div class="nm">Rice farmers in Thailand</div><p>Illustrative market for paddy rice for one year. From 2011 to 2014 the government paid farmers ฿15,000 a tonne (real).</p>',
+    cfg: { pMin: 6, pMax: 18, qMin: 10, qMax: 40, D: [35, 1], S: [15, 1], pTicks: [6, 8, 10, 12, 14, 16, 18], qTicks: [10, 15, 20, 25, 30, 35, 40], pFmt: (p) => '฿' + p + 'k', qFmt: (q) => Math.round(q) + 'm', pLabel: 'Price (฿ thousand per tonne)', qLabel: 'Quantity (million tonnes a year)' },
+    slider: { min: 7, max: 17, step: 1, start: 7, target: 15, test: 8, label: 'Minimum price', fmt: (v) => '฿' + (v * 1000).toLocaleString('en-US') },
+    eqQ: ['฿8,000', '฿10,000', '฿12,000'], eqK: 1, eqOk: 'Right: the curves cross at <strong>฿10,000</strong> a tonne and <strong>25 million tonnes</strong>.',
+    gapOpts: ['5 million tonnes', '10 million tonnes', '20 million tonnes', '30 million tonnes'], gapK: 1,
+    gapOk: 'Right: 30 − 20 = <strong>10 million tonnes</strong> of excess supply. That is a <strong>surplus</strong>. The government must buy it: 10 million × ฿15,000 = <strong>฿150 billion</strong> (illustrative).',
+    testQ: 'Now move the minimum price to <strong>฿8,000</strong>, below the equilibrium price. What happens?',
+    testOpts: ['Nothing: the market price of ฿10,000 is already above ฿8,000', 'A bigger surplus', 'A shortage'], testK: 0,
+    testOk: 'Right. A minimum price only works if it is set <strong>above</strong> the equilibrium price.',
+    term: 'A <strong>minimum price</strong> is a price guarantee set by the government <strong>above</strong> the market equilibrium price, to encourage supply (p. 69).',
+    real: '<strong>Real life, 2011–2014.</strong> The government paid ฿15,000 a tonne for ordinary paddy rice, about 40–50% above the market price. It built up a stockpile of about <strong>16–17 million tonnes</strong>, and the Finance Ministry later put the cost of rice-pledging schemes at hundreds of billions of baht. A <strong>minimum wage</strong> works the same way in the labour market: Bangkok\'s is <strong>฿400</strong> a day; Nonthaburi\'s is <strong>฿372</strong> (2025–26).',
+    realQ: 'Who pays for the rice surplus that the government buys and stores?', realOpts: ['Taxpayers: the money could have been spent on schools or hospitals', 'Nobody: the rice is free', 'Foreign buyers of Thai rice'], realK: 0,
+    realOk: 'Right: an <strong>opportunity cost</strong> for taxpayers and the government (p. 67).' },
+];
+let pcIdx = 0, pcStep = 0, pcVal = 0;
+function renderPcPick() {
+  const el = $('#pcPick'); el.innerHTML = '';
+  PC.forEach((c, i) => {
+    const b = document.createElement('button'); b.className = 'case' + (i === pcIdx ? ' on' : '') + (m1Done.has(c.id) ? ' done' : '');
+    b.innerHTML = c.name; b.addEventListener('click', () => { pcIdx = i; pcGo(0); });
+    el.appendChild(b);
+  });
+}
+function pcDraw() {
+  const c = PC[pcIdx];
+  const opts = { showEq: pcStep === 0 ? false : true, kind: c.kind, eqText: pcStep >= 1 ? 'Equilibrium' : '' };
+  if (pcStep >= 1) { opts.ctrl = pcVal; opts.ctrlLabel = c.slider.label + ' ' + c.slider.fmt(pcVal); }
+  const r = sdChart($('#aChart'), c.cfg, opts);
+  const ro = $('#aRead');
+  if (pcStep >= 1) {
+    const unit = c.id === 'diesel' ? 'million litres' : 'million tonnes';
+    const gap = r.effective ? Math.abs(r.qd - r.qs) : 0;
+    ro.innerHTML = `<div class="ro"><small>Price</small><span>${c.slider.fmt(r.effective ? pcVal : Math.round(r.eqP))}</span></div><div class="ro"><small>Demanded</small><span>${Math.round(r.effective ? r.qd : r.eqQ)}</span></div><div class="ro"><small>Supplied</small><span>${Math.round(r.effective ? r.qs : r.eqQ)}</span></div><div class="ro gap"><small>${c.kind === 'max' ? 'Shortage' : 'Surplus'}</small><span>${gap ? Math.round(gap) : 'none'}</span></div><div class="note" style="grid-column:1/-1;text-align:center">Quantities in ${unit}${c.id === 'diesel' ? ' a day' : ' a year'}</div>`;
+  } else ro.innerHTML = '';
+  $('#aChartTitle').textContent = pcStep === 0 ? 'The market on its own' : 'The market with a ' + (c.kind === 'max' ? 'maximum' : 'minimum') + ' price';
+}
+function pcGo(n) {
+  pcStep = n;
+  const c = PC[pcIdx];
+  renderPcPick();
+  setSteps('aSteps', n);
+  $('#pcCard').innerHTML = c.card;
+  const body = $('#aBody'); body.innerHTML = '';
+  const ctl = $('#aCtl'), sl = $('#aSlider');
+  ctl.style.display = n >= 1 && n <= 3 ? 'block' : 'none';
+  $('#aFact').style.display = 'none';
+  if (n === 0) {
+    pcVal = c.slider.start;
+    body.innerHTML = '<div class="label">Step 1 · The market</div><p>No government yet. Find the equilibrium: the price where the demand curve and the supply curve cross.</p>';
+    mcq(body, 'What is the equilibrium price?', c.eqQ, c.eqK, c.eqOk, 'Not quite. Put your finger where the two lines cross, then go across to the price axis.', () => { body.insertAdjacentHTML('beforeend', '<div class="row" style="margin-top:8px"><button class="btn primary" id="aNext">Next: the government steps in ▶</button></div>'); $('#aNext').addEventListener('click', () => pcGo(1)); pcDraw(); sdChart($('#aChart'), c.cfg, { showEq: true, eqText: 'Equilibrium' }); });
+  }
+  if (n === 1) {
+    sl.min = c.slider.min; sl.max = c.slider.max; sl.step = c.slider.step; sl.value = pcVal;
+    $('#aSlName').textContent = c.slider.label;
+    $('#aTicks').innerHTML = `<span>${c.slider.fmt(c.slider.min)}</span><span>${c.slider.fmt(c.slider.max)}</span>`;
+    body.innerHTML = `<div class="label">Step 2 · The control</div><p>The government sets a <strong>${c.kind === 'max' ? 'maximum' : 'minimum'} price</strong>. Use the slider to set it at <strong>${c.slider.fmt(c.slider.target)}</strong>. Watch the red line and the two dots.</p><div class="task" id="aTask"><span class="tk">TASK</span>Move the slider to ${c.slider.fmt(c.slider.target)}.</div><div id="aQ"></div>`;
+  }
+  if (n === 2) {
+    body.innerHTML = `<div class="label">Step 3 · Calculate</div><p>Read the two dots on the red line. Subtract the smaller quantity from the bigger one.</p>`;
+    mcq(body, `At ${c.slider.fmt(c.slider.target)}, how big is the ${c.kind === 'max' ? 'shortage' : 'surplus'}?`, c.gapOpts, c.gapK, c.gapOk, 'Not quite. Use the "Demanded" and "Supplied" boxes under the chart.', () => {
+      body.insertAdjacentHTML('beforeend', `<div class="fb show info">${c.term}</div><div class="row" style="margin-top:8px"><button class="btn primary" id="aNext">Next: test the rule ▶</button></div>`);
+      $('#aNext').addEventListener('click', () => pcGo(3));
+    });
+  }
+  if (n === 3) {
+    body.innerHTML = `<div class="label">Step 4 · Test the rule</div><p>${c.testQ}</p><div class="task" id="aTask"><span class="tk">TASK</span>Move the slider to ${c.slider.fmt(c.slider.test)}.</div><div id="aQ"></div>`;
+  }
+  if (n === 4) {
+    pcVal = c.slider.target;
+    body.innerHTML = '<div class="label">Step 5 · Real life</div>';
+    $('#aFact').innerHTML = c.real; $('#aFact').style.display = 'block';
+    mcq(body, c.realQ, c.realOpts, c.realK, c.realOk, 'Not quite. Look at the gap on the diagram.', () => {
+      m1Done.add(c.id); labCheck(); renderPcPick();
+      const other = PC.findIndex((x) => !m1Done.has(x.id));
+      body.insertAdjacentHTML('beforeend', other >= 0 ? `<div class="row" style="margin-top:8px"><button class="btn primary" id="aNext">Next: ${PC[other].name} ▶</button></div>` : (m2Done.size < 4 ? '<div class="row" style="margin-top:8px"><button class="btn primary" id="aNext">Mission 1 done. Go to Mission 2 ▶</button></div>' : ''));
+      const nb = $('#aNext'); if (nb) nb.addEventListener('click', () => { if (other >= 0) { pcIdx = other; pcGo(0); } else setMode(true); });
+    });
+  }
+  pcDraw();
+}
+$('#aSlider').addEventListener('input', (e) => {
+  pcVal = +e.target.value; $('#aSlVal').textContent = PC[pcIdx].slider.fmt(pcVal); pcDraw();
+  const c = PC[pcIdx];
+  if (pcStep === 1 && pcVal === c.slider.target && !$('#aQ').children.length) {
+    $('#aTask').classList.add('done');
+    mcq($('#aQ'), `At ${c.slider.fmt(c.slider.target)}, which is bigger?`, ['Quantity demanded', 'Quantity supplied'], c.kind === 'max' ? 0 : 1,
+      c.kind === 'max' ? 'Right: people want 100 million litres, but sellers supply only 60 million.' : 'Right: farmers supply 30 million tonnes, but buyers want only 20 million.',
+      'Not quite. Compare the "Demanded" and "Supplied" boxes.', () => { $('#aQ').insertAdjacentHTML('beforeend', '<div class="row" style="margin-top:8px"><button class="btn primary" id="aNext">Next: calculate ▶</button></div>'); $('#aNext').addEventListener('click', () => { pcVal = c.slider.target; pcGo(2); }); });
+  }
+  if (pcStep === 3 && pcVal === c.slider.test && !$('#aQ').children.length) {
+    $('#aTask').classList.add('done');
+    mcq($('#aQ'), 'What happens?', c.testOpts, c.testK, c.testOk, 'Look at the chart: is there still a gap between the two dots?', () => { $('#aQ').insertAdjacentHTML('beforeend', '<div class="row" style="margin-top:8px"><button class="btn primary" id="aNext">Next: real life ▶</button></div>'); $('#aNext').addEventListener('click', () => pcGo(4)); });
+  }
+});
+pcGo(0);
+
+/* ---- Mission 2: shift tools ---- */
+/* Generic chart units: D: Q = 10 - P ; S: Q = P → equilibrium P=5, Q=5. */
+const BASE = { pMin: 0, pMax: 10, qMin: 0, qMax: 10, pTicks: [], qTicks: [], pLabel: 'Price', qLabel: 'Quantity' };
+const TOOLS = [
+  { id: 'tax', name: 'Indirect tax', curve: 'S', dir: 'L', priceUp: true, qtyUp: false,
+    card: '<div class="nm">Thailand\'s sugar tax</div><p>Since 1 April 2025, drinks with 10–14 g of sugar per 100 ml pay <strong>฿5 a litre</strong> in excise tax (real). The tax is paid by the drinks makers.</p>',
+    newS: [-2, 1], arrow: [7.2, 7.2, 5.6, 7.2], label: 'S + tax',
+    why: 'The tax is a cost for the drinks maker, so <strong>supply</strong> shifts to the <strong>left</strong> (p. 70).',
+    numQ: 'Illustrative: a 1-litre sweet tea cost ฿20. After the ฿5 tax it costs ฿23. How much of the tax does the <strong>consumer</strong> pay?',
+    numOpts: ['฿3', '฿5', '฿2', '฿23'], numK: 0,
+    numOk: 'Right: the price rose by ฿3, so consumers pay ฿3 and the producer pays the other ฿2. The more price inelastic the demand, the bigger the share the consumer pays (p. 70, Study tip).',
+    fact: '<strong>Real result:</strong> drinks makers cut the sugar to avoid the tax. The number of drinks with 10–14 g of sugar per 100 ml fell from 2,993 to 524 (Excise Department, via The Thaiger, 2025).' },
+  { id: 'sub', name: 'Subsidy', curve: 'S', dir: 'R', priceUp: false, qtyUp: true,
+    card: '<div class="nm">Electric cars (EV 3.5)</div><p>The government pays car makers up to <strong>฿50,000</strong> for each electric car built in Thailand and sold (real, 2026).</p>',
+    newS: [2, 1], arrow: [6.2, 6.2, 7.8, 6.2], label: 'S + subsidy',
+    why: 'The subsidy lowers the car maker\'s costs, so <strong>supply</strong> shifts to the <strong>right</strong> (p. 71).',
+    numQ: 'Illustrative: an electric car cost ฿900,000. With a ฿50,000 subsidy it now sells for ฿870,000. How much of the subsidy does the <strong>buyer</strong> get?',
+    numOpts: ['฿30,000', '฿50,000', '฿20,000', '฿870,000'], numK: 0,
+    numOk: 'Right: the price fell by ฿30,000. The car maker keeps the other ฿20,000 (p. 72, Study tip).',
+    fact: '<strong>Real result:</strong> when the subsidy was cut from up to ฿150,000 (EV 3.0) to ฿50,000, EV registrations fell about 80% in one month, to 6,168 cars in February 2026 (Caixin, 2026). <strong>Opportunity cost:</strong> the government\'s money could have been spent on something else.' },
+  { id: 'reg', name: 'Rules and regulations', curve: 'D', dir: 'L', priceUp: false, qtyUp: false,
+    card: '<div class="nm">No alcohol or cigarettes for under-20s</div><p>In Thailand, shops may not sell alcohol or cigarettes to anyone under 20. Smoking is also banned in many public places (p. 72).</p>',
+    newD: [8, 1], arrow: [7.2, 2.8, 5.6, 2.8], label: 'D2',
+    why: 'The law makes buying harder or less convenient, so <strong>demand</strong> shifts to the <strong>left</strong> (Figure 14.6, p. 72).',
+    numQ: 'Thailand banned alcohol sales from 2 pm to 5 pm for over 50 years. When the ban was lifted (trial from December 2025), shop sales rose. Which way did the demand curve for alcohol shift?',
+    numOpts: ['To the right', 'To the left', 'It did not shift: it was a movement along'], numK: 0,
+    numOk: 'Right: removing a rule makes buying easier, so demand shifts right. One retailers\' group said shop revenue rose about 20% (The Nation, Feb 2026).',
+    fact: '<strong>Problems with rules (p. 73):</strong> people may break them (for example with false ID cards); the fines must be enforced and high enough; and bans can create parallel markets.' },
+  { id: 'edu', name: 'Education and advertising', curve: 'D', dir: 'L', priceUp: false, qtyUp: false,
+    card: '<div class="nm">Warnings on cigarette packs</div><p>Since 2019 every cigarette pack in Thailand is plain, with graphic health warnings on <strong>85%</strong> of the front and back (real). Thailand was the first country in Asia to do this.</p>',
+    newD: [8, 1], arrow: [7.2, 2.8, 5.6, 2.8], label: 'D2',
+    why: 'Knowing the dangers makes people want fewer cigarettes, so <strong>demand</strong> shifts to the <strong>left</strong> (p. 74).',
+    numQ: 'A government advert explains the benefits of eating five portions of fruit and vegetables a day. Which way does the demand curve for fruit and vegetables shift?',
+    numOpts: ['To the right', 'To the left', 'Supply shifts left'], numK: 0,
+    numOk: 'Right: positive advertising increases demand, so price and quantity both rise (Figure 14.7, p. 74). Healthier people miss less work and school: an external benefit.',
+    fact: '<strong>Advantages of education:</strong> it can change behaviour in the long term without a ban. <strong>But</strong> it is slow, it costs the government money, and some people ignore it.' },
+];
+let tIdx = 0, tStep = 0;
+function renderToolPick() {
+  const el = $('#toolPick'); el.innerHTML = '';
+  TOOLS.forEach((t, i) => {
+    const b = document.createElement('button'); b.className = 'case' + (i === tIdx ? ' on' : '') + (m2Done.has(t.id) ? ' done' : '');
+    b.textContent = t.name; b.addEventListener('click', () => { tIdx = i; tGo(0); });
+    el.appendChild(b);
+  });
+}
+function tDraw() {
+  const t = TOOLS[tIdx];
+  const cfg = Object.assign({}, BASE, { D: [10, 1], S: [0, 1] });
+  if (tStep < 2) { sdChart($('#bChart'), cfg, { showEq: true, aria: 'Demand and supply before the government acts' }); return; }
+  const c2 = Object.assign({}, BASE, { D: t.newD || [10, 1], S: t.newS || [0, 1] });
+  const o = { showEq: true, oldEq: [5, 5], marks: true, arrow: t.arrow };
+  if (t.newS) { o.oldS = [0, 1]; o.newS = true; o.sLabel = t.label; o.oldSLabel = 'S'; }
+  if (t.newD) { o.oldD = [10, 1]; o.newD = true; o.dLabel = t.label; o.oldDLabel = 'D1'; }
+  sdChart($('#bChart'), c2, o);
+}
+function tGo(n) {
+  tStep = n;
+  const t = TOOLS[tIdx];
+  renderToolPick(); setSteps('bSteps', n);
+  $('#toolCard').innerHTML = t.card;
+  $('#bFact').style.display = 'none';
+  $('#bChartTitle').textContent = n < 2 ? 'Before the government acts' : 'After: ' + t.name.toLowerCase();
+  const body = $('#bBody'); body.innerHTML = '';
+  const next = (label, k) => { body.insertAdjacentHTML('beforeend', `<div class="row" style="margin-top:8px"><button class="btn primary" id="bNext">${label}</button></div>`); $('#bNext').addEventListener('click', () => tGo(k)); };
+  if (n === 0) {
+    body.innerHTML = '<div class="label">Step 1 · Which curve?</div>';
+    mcq(body, 'Does this tool change the <strong>sellers\'</strong> costs or the <strong>buyers\'</strong> wishes? So which curve shifts?', ['The demand curve', 'The supply curve'], t.curve === 'D' ? 0 : 1,
+      'Right. ' + t.why.split(', so')[0] + '.', 'Not quite. Taxes and subsidies change costs (supply). Laws on buyers and education change what buyers want (demand).', () => next('Next: which way? ▶', 1));
+  }
+  if (n === 1) {
+    body.innerHTML = '<div class="label">Step 2 · Which way?</div>';
+    mcq(body, 'Does it shift to the left (less at every price) or to the right (more at every price)?', ['To the left', 'To the right'], t.dir === 'L' ? 0 : 1, 'Right. ' + t.why, 'Not quite. Does the tool make the good cheaper to make, more expensive to make, or less wanted?', () => next('Next: draw the shift ▶', 2));
+  }
+  if (n === 2) {
+    body.innerHTML = '<div class="label">Step 3 · Price and quantity</div><p>The orange line is the new curve. Compare P1 with P2 and Q1 with Q2.</p>';
+    mcq(body, 'What happens to the price?', ['It rises (P2 is higher)', 'It falls (P2 is lower)'], t.priceUp ? 0 : 1, 'Right.', 'Look at P1 and P2 on the price axis.', () => {
+      mcq(body, 'What happens to the quantity?', ['It rises (Q2 is bigger)', 'It falls (Q2 is smaller)'], t.qtyUp ? 0 : 1, 'Right.', 'Look at Q1 and Q2 on the quantity axis.', () => next('Next: the numbers ▶', 3));
+    });
+  }
+  if (n === 3) {
+    body.innerHTML = '<div class="label">Step 4 · Numbers and real life</div>';
+    $('#bFact').innerHTML = t.fact; $('#bFact').style.display = 'block';
+    mcq(body, t.numQ, t.numOpts, t.numK, t.numOk, 'Not quite. Read the question again carefully.', () => {
+      m2Done.add(t.id); labCheck(); renderToolPick();
+      const other = TOOLS.findIndex((x) => !m2Done.has(x.id));
+      if (other >= 0) { body.insertAdjacentHTML('beforeend', `<div class="row" style="margin-top:8px"><button class="btn primary" id="bNext">Next tool: ${TOOLS[other].name} ▶</button></div>`); $('#bNext').addEventListener('click', () => { tIdx = other; tGo(0); }); }
+      else if (m1Done.size < 2) { body.insertAdjacentHTML('beforeend', '<div class="row" style="margin-top:8px"><button class="btn primary" id="bNext">Mission 2 done. Back to Mission 1 ▶</button></div>'); $('#bNext').addEventListener('click', () => setMode(false)); }
+      else body.insertAdjacentHTML('beforeend', '<div class="fb show ok"><strong>Lab complete.</strong> Go to tab 3, Sort it.</div>');
+    });
+  }
+  tDraw();
+}
+tGo(0);
+
+/* ================= TAB 3: SORT (two rounds) ================= */
+const R1 = [
+  ['Diesel held at ฿29.94 a litre in March 2026, below the market price', 'MAX', 'Set below equilibrium to keep diesel affordable.'],
+  ['A city sets a top limit on flat rents, below what landlords would charge (p. 69)', 'MAX', 'Cheaper rents, but more people want flats than are offered.'],
+  ['In 2020 Thailand set the highest price that shops could charge for face masks', 'MAX', 'A price ceiling to protect buyers when prices soared.'],
+  ['Rice farmers were paid ฿15,000 a tonne, far above the market price (2011–14)', 'MIN', 'A price guarantee above equilibrium; the government bought the surplus.'],
+  ['Every employer in Bangkok must pay at least ฿400 a day (from July 2025)', 'MIN', 'A minimum wage: a minimum price for labour.'],
+  ['An extra ฿5 a litre on drinks with 10–14 g of sugar per 100 ml', 'TAX', 'An indirect tax on a demerit good.'],
+  ['A tax on every packet of cigarettes sold (p. 70)', 'TAX', 'Raises the price and the government\'s revenue.'],
+  ['Up to ฿50,000 to car makers for each Thai-built electric car sold', 'SUB', 'Lowers costs so that EVs are cheaper.'],
+  ['The Oil Fuel Fund paid up to ฿21.89 a litre to keep diesel cheap (April 2026)', 'SUB', 'Government money that lowers the price buyers pay.'],
+  ['Hong Kong pays for flu jabs for the very young and the elderly (p. 72)', 'SUB', 'Encourages consumption of a merit good.'],
+  ['No alcohol or cigarettes sold to anyone under 20', 'REG', 'A law on who may buy.'],
+  ['Motorcyclists must wear a helmet (p. 73)', 'REG', 'A law to reduce harm.'],
+  ['No smoking in shopping centres, airports or railway stations (p. 72)', 'REG', 'A law on where people may smoke.'],
+];
+const R2 = [
+  ['Graphic warnings cover 85% of every cigarette pack in Thailand', 'EDU', 'Informs people of the harm, so demand falls.'],
+  ['Government adverts explain the benefits of five portions of fruit and vegetables a day (p. 74)', 'EDU', 'Positive advertising raises demand for a merit good.'],
+  ['Thai Airways stopped being a state enterprise when the government\'s share fell below 50%', 'PRI', 'Ownership moved from the public sector towards the private sector.'],
+  ['Hong Kong\'s MTR railway was sold to shareholders in October 2000 (p. 75)', 'PRI', 'Public sector assets sold to the private sector.'],
+  ['UK train companies are being taken into public ownership (2025–2027)', 'NAT', 'Private firms brought into the public sector.'],
+  ['The UK government bailed out banks in the 2008 financial crisis (p. 76)', 'NAT', 'The government bought private sector assets.'],
+  ['The 30-baht scheme: low-cost health care for about 48 million Thais', 'DIR', 'The government provides the service, paid for by taxes.'],
+  ['Free state schools, public parks and street lighting (p. 76)', 'DIR', 'Provided free of charge to citizens.'],
+  ['Trawlers in the Gulf of Thailand may fish for no more than 240 days a year', 'QUO', 'A limit on the quantity that can be caught.'],
+  ['A limit on how much oil can be drilled from an oil field each year (p. 77)', 'QUO', 'Conserves a natural resource.'],
+  ['A limit on how many trees can be cut in a forest each year (p. 77)', 'QUO', 'Protects tree species and stops deforestation.'],
+];
+const BN = { MAX: 'Maximum price', MIN: 'Minimum price', TAX: 'Indirect tax', SUB: 'Subsidy', REG: 'Rules & regulations', EDU: 'Education & advertising', PRI: 'Privatisation', NAT: 'Nationalisation', DIR: 'Direct provision', QUO: 'Quota' };
+let selCard = null, downInfo = null;
+function buildSort(r) {
+  const CARDS = r === 1 ? R1 : R2;
+  const bank = $('#bank' + r); bank.innerHTML = '';
+  $$(`#bins${r} .bin-drop`).forEach((b) => (b.innerHTML = ''));
+  shuffle(CARDS.map((_, i) => i)).forEach((i) => {
+    const c = document.createElement('div'); c.className = 'item-card'; c.dataset.i = i; c.dataset.k = CARDS[i][1];
+    c.textContent = CARDS[i][0]; bank.appendChild(c);
+  });
+  $('#sort' + r + 'Fb').className = 'fb';
+}
+buildSort(1); buildSort(2);
+/* Tap support on top of sisb-dragdrop.js: a short pointer press with no movement is a tap. */
+window.addEventListener('pointerdown', (e) => {
+  const it = e.target.closest && e.target.closest('.item-card');
+  downInfo = it ? { it, x: e.clientX, y: e.clientY, parent: it.parentNode, next: it.nextSibling } : null;
+}, true);
+document.addEventListener('pointerup', (e) => {
+  if (downInfo) {
+    const d = downInfo; downInfo = null;
+    const moved = Math.hypot(e.clientX - d.x, e.clientY - d.y);
+    if (moved < 8) {
+      d.parent.insertBefore(d.it, d.next && d.next.parentNode === d.parent ? d.next : null);
+      if (d.it.classList.contains('locked')) return;
+      if (selCard === d.it) { d.it.classList.remove('sel'); selCard = null; }
+      else { if (selCard) selCard.classList.remove('sel'); selCard = d.it; d.it.classList.add('sel'); }
+    } else {
+      if (selCard) { selCard.classList.remove('sel'); selCard = null; }
+      if (d.it.classList.contains('locked')) d.parent.insertBefore(d.it, d.next && d.next.parentNode === d.parent ? d.next : null);
+      d.it.classList.remove('no');
+    }
+    return;
+  }
+  if (!selCard) return;
+  const bin = e.target.closest && e.target.closest('.bin');
+  const pool = e.target.closest && e.target.closest('.drop-pool');
+  if (bin) { $('.bin-drop', bin).appendChild(selCard); selCard.classList.remove('no'); }
+  else if (pool) { pool.appendChild(selCard); selCard.classList.remove('no'); }
+  else return;
+  selCard.classList.remove('sel'); selCard = null;
+});
+let r1Wrong = 0, r2Wrong = 0;
+function checkSort(r) {
+  const CARDS = r === 1 ? R1 : R2;
+  const left = $$(`#bank${r} .item-card`).length;
+  let right = 0, wrong = 0;
+  $$(`#bins${r} .bin`).forEach((bin) => $$('.item-card', bin).forEach((c) => {
+    if (c.classList.contains('locked')) { right++; return; }
+    if (c.dataset.k === bin.dataset.bin) { c.classList.add('ok', 'locked'); c.title = CARDS[c.dataset.i][2]; right++; }
+    else { c.classList.add('no'); wrong++; }
+  }));
+  if (r === 1) r1Wrong += wrong; else r2Wrong += wrong;
+  const n = CARDS.length;
+  if (right === n) {
+    const why = CARDS.map((c) => `<li><strong>${BN[c[1]]}:</strong> ${c[0]}. ${c[2]}</li>`).join('');
+    if (r === 1) {
+      fb($('#sort1Fb'), 'ok', `<strong>All ${n} in the right box.</strong><ul class="explain">${why}</ul><button class="btn primary" id="toR2">Round 2: ownership, provision and quotas ▶</button>`);
+      $('#toR2').addEventListener('click', () => { $('#sortR1').style.display = 'none'; $('#sortR2').style.display = 'block'; window.scrollTo({ top: 0 }); });
+    } else {
+      fb($('#sort2Fb'), 'ok', `<strong>All ${n} in the right box. Sort it complete.</strong><ul class="explain">${why}</ul>`);
+      markDone('sort', 't2', 'Sort it', `Round 1 ${R1.length}/${R1.length} (${r1Wrong} wrong moves); Round 2 ${R2.length}/${R2.length} (${r2Wrong} wrong moves)`);
+    }
+  } else {
+    const tip = r === 1 ? ' Ask: is a price set below or above equilibrium? Does the government take money (tax) or give money (subsidy)? Is it a law?' : ' Ask: is the government buying or selling a firm? Does it give the service itself? Is it a limit on quantity? Is it information?';
+    fb($('#sort' + r + 'Fb'), wrong ? 'no' : 'info', `${right} / ${n} correct and locked.` + (wrong ? ` ${wrong} in the wrong box (red): move them.` : '') + (left ? ` ${left} still to place.` : '') + tip);
+  }
+}
+$('#sort1Check').addEventListener('click', () => checkSort(1));
+$('#sort2Check').addEventListener('click', () => checkSort(2));
+$('#sort1Reset').addEventListener('click', () => { selCard = null; buildSort(1); });
+$('#sort2Reset').addEventListener('click', () => { selCard = null; buildSort(2); });
+
+/* ================= TAB 4: ORDER ================= */
+const STORIES = [
+  { name: 'Maximum price: diesel', s: [
+    'The government holds the price of diesel below the equilibrium price.',
+    '<span class="conn">This leads to</span> an extension in demand, because diesel is cheaper than the market price.',
+    '<span class="conn">As a result,</span> sellers supply less at the low price: a contraction in supply.',
+    '<span class="conn">This leads to</span> excess demand: queues, empty pumps and limits of ฿600 per driver.',
+    '<span class="conn">Therefore,</span> the maximum price helps people who get diesel, but it creates a shortage.'],
+    model: '<span class="conn">A maximum price means</span> a price set by the government below the market equilibrium price. <span class="conn">For example,</span> in March 2026 the Thai government held diesel at ฿29.94 a litre. <span class="conn">This happens because</span> at the low price people want to buy more diesel, but sellers supply less. <span class="conn">Therefore,</span> there is excess demand, so there are queues and empty pumps.' },
+  { name: 'Indirect tax: sugary drinks', s: [
+    'The government adds a tax of ฿5 on each litre of very sweet drinks.',
+    '<span class="conn">This leads to</span> higher costs for drinks makers, so supply shifts to the left.',
+    '<span class="conn">As a result,</span> the price of very sweet drinks rises.',
+    '<span class="conn">This leads to</span> a contraction in demand: people buy fewer very sweet drinks.',
+    '<span class="conn">Therefore,</span> people consume less sugar and the government gains tax revenue.'],
+    model: '<span class="conn">An indirect tax means</span> a tax added to the price of a good or service. <span class="conn">For example,</span> Thailand taxes drinks with 10–14 g of sugar per 100 ml at ฿5 a litre. <span class="conn">This happens because</span> the tax raises the makers\' costs, so supply shifts left and the price rises. <span class="conn">Therefore,</span> people buy fewer sugary drinks and the government gains revenue.' },
+  { name: 'Minimum price: rice', s: [
+    'The government guarantees rice farmers a price above the equilibrium price.',
+    '<span class="conn">This leads to</span> farmers growing more rice: an extension in supply.',
+    '<span class="conn">As a result,</span> buyers want less rice at the higher price: a contraction in demand.',
+    '<span class="conn">This leads to</span> excess supply, which the government must buy and store.',
+    '<span class="conn">Therefore,</span> farmers gain, but taxpayers pay, so there is an opportunity cost.'],
+    model: '<span class="conn">A minimum price means</span> a price guarantee set above the market equilibrium price. <span class="conn">For example,</span> from 2011 to 2014 Thailand paid rice farmers ฿15,000 a tonne. <span class="conn">This happens because</span> farmers supply more at the higher price, but buyers demand less. <span class="conn">Therefore,</span> there is a surplus, so the government buys it with taxpayers\' money.' },
+];
+let story = 0, placed = [], storiesDone = new Set();
+function renderStoryPick() {
+  const sp = $('#storyPick'); sp.innerHTML = '';
+  STORIES.forEach((s, i) => {
+    const b = document.createElement('button'); b.className = 'case' + (i === story ? ' on' : '') + (storiesDone.has(i) ? ' done' : '');
+    b.textContent = s.name; b.addEventListener('click', () => { story = i; buildOrder(); });
+    sp.appendChild(b);
+  });
+}
+const LABELS = ['Cause', 'Effect 1', 'Effect 2', 'Effect 3', 'Outcome'];
+function buildOrder() {
+  renderStoryPick();
+  placed = [];
+  const st = STORIES[story];
+  const slots = $('#slots'); slots.innerHTML = '';
+  st.s.forEach((_, i) => {
+    const d = document.createElement('div'); d.className = 'slot';
+    d.innerHTML = `<span class="num">${i + 1}</span><span class="txt"><span class="note">${LABELS[i]}</span></span>`;
+    d.addEventListener('click', () => { if (placed[i] === undefined || d.classList.contains('ok')) return; unplace(i); });
+    slots.appendChild(d);
+  });
+  const pool = $('#pool'); pool.innerHTML = '';
+  shuffle(st.s.map((_, i) => i)).forEach((i) => {
+    const b = document.createElement('button'); b.className = 'pcard'; b.dataset.i = i; b.innerHTML = st.s[i];
+    b.addEventListener('click', () => {
+      const free = [...Array(st.s.length).keys()].find((k) => placed[k] === undefined);
+      if (free === undefined) return;
+      placed[free] = i; b.disabled = true; renderSlots();
+    });
+    pool.appendChild(b);
+  });
+  $('#orderFb').className = 'fb';
+}
+function unplace(k) { const i = placed[k]; placed[k] = undefined; const b = $(`#pool .pcard[data-i="${i}"]`); if (b) b.disabled = false; renderSlots(); }
+function renderSlots() {
+  const st = STORIES[story];
+  $$('#slots .slot').forEach((d, k) => {
+    d.classList.remove('ok', 'no');
+    if (placed[k] === undefined) { d.classList.remove('filled'); $('.txt', d).innerHTML = `<span class="note">${LABELS[k]}</span>`; }
+    else { d.classList.add('filled'); $('.txt', d).innerHTML = st.s[placed[k]]; }
+  });
+}
+$('#orderCheck').addEventListener('click', () => {
+  const st = STORIES[story];
+  if (placed.filter((x) => x !== undefined).length < st.s.length) { fb($('#orderFb'), 'info', 'Place all five sentences first.'); return; }
+  let right = 0;
+  $$('#slots .slot').forEach((d, k) => { if (placed[k] === k) { d.classList.add('ok'); right++; } else d.classList.add('no'); });
+  if (right === st.s.length) {
+    storiesDone.add(story); renderStoryPick();
+    fb($('#orderFb'), 'ok', `<strong>Chain complete.</strong> Each link starts with a connector from the sentence starters.<div class="model"><strong>Say it in words (C-grade model):</strong> ${st.model}</div>` + (storiesDone.size < STORIES.length ? '<p style="margin:8px 0 0">Now choose another chain above.</p>' : '<p style="margin:8px 0 0"><strong>All three chains done.</strong></p>'));
+    if (storiesDone.size === STORIES.length) markDone('order', 't3', 'Order it', 'All 3 chains');
+  } else {
+    fb($('#orderFb'), 'no', `${right} / 5 in the right place. Tap a red sentence to send it back. Tip: the cause comes first, and the outcome starts with "Therefore".`);
+  }
+});
+$('#orderReset').addEventListener('click', buildOrder);
+buildOrder();
+
+/* ================= TAB 5: QUIZ ================= */
+const QUIZ = [
+  ['What is a mixed economic system?', ['A combination of government-controlled resource allocation and a market economic system', 'An economy where the government owns every firm', 'An economy with no government at all', 'An economy that trades with many countries'], 'Definition, p. 67.'],
+  ['Which is an advantage of a mixed economic system?', ['The government provides necessary services, while most goods are sold in competitive markets', 'There are no taxes', 'Private firms never make a profit', 'Prices never change'], '"The best of both" (p. 67).'],
+  ['Which is a disadvantage of a mixed economic system?', ['Public services are funded by taxes, which creates an opportunity cost', 'There is no choice for consumers', 'Firms have no incentive to work hard', 'Nobody provides health care'], 'Taxpayers and the government give up other things (p. 67).'],
+  ['A maximum price is set…', ['below the market equilibrium price', 'above the market equilibrium price', 'at the market equilibrium price', 'by firms to raise their profits'], 'It aims to make a product more affordable (p. 68).'],
+  ['What does an effective maximum price cause?', ['Excess demand (a shortage)', 'Excess supply (a surplus)', 'A rise in the price', 'No change at all'], 'Quantity demanded is greater than quantity supplied.'],
+  ['At a maximum price, quantity demanded is 100 million litres and quantity supplied is 60 million litres. What is the shortage?', ['40 million litres', '160 million litres', '60 million litres', '100 million litres'], '100 − 60 = 40.'],
+  ['The equilibrium price is ฿50. The government sets a maximum price of ฿60. What happens?', ['Nothing: the market stays at ฿50', 'A shortage', 'A surplus', 'The price rises to ฿60'], 'A maximum price above equilibrium has no effect.'],
+  ['A minimum price is set…', ['above the market equilibrium price, to encourage supply', 'below the market equilibrium price', 'only on imports', 'by consumers'], 'Definition, p. 69.'],
+  ['What does an effective minimum price cause?', ['Excess supply (a surplus)', 'Excess demand (a shortage)', 'A fall in the price', 'A shift of the demand curve'], 'Farmers supply more, buyers demand less.'],
+  ['Why might a national minimum wage cause unemployment?', ['More people want to work at the higher wage, but firms want to employ fewer workers', 'Firms want to employ more workers', 'The wage falls below equilibrium', 'Workers stop wanting jobs'], 'Excess supply of labour (Figure 14.3, p. 70).'],
+  ['An indirect tax on cigarettes shifts…', ['the supply curve to the left', 'the supply curve to the right', 'the demand curve to the right', 'neither curve'], 'The tax is a cost to the seller (Figure 14.4, p. 70).'],
+  ['A ฿5 tax raises the price of a drink from ฿20 to ฿23. How much of the tax does the producer pay?', ['฿2', '฿3', '฿5', '฿23'], 'Consumers pay ฿3 of the rise, the producer pays the other ฿2.'],
+  ['Why does a tax on cigarettes have to be very high to reduce smoking much?', ['Demand for cigarettes is price inelastic', 'Demand for cigarettes is price elastic', 'Cigarettes are a merit good', 'Supply is perfectly elastic'], 'Nicotine is addictive (p. 70).'],
+  ['A subsidy to bus companies shifts…', ['the supply curve to the right, so fares fall', 'the supply curve to the left, so fares rise', 'the demand curve to the left', 'nothing, because buses are public goods'], 'Figure 14.5, p. 72.'],
+  ['Which is a disadvantage of a subsidy?', ['It has an opportunity cost for taxpayers and the government', 'It always raises prices', 'It reduces the quantity supplied', 'It creates a shortage'], 'The money could be spent on education or health care (p. 71).'],
+  ['A ban on smoking in public places shifts the demand curve for cigarettes…', ['to the left', 'to the right', 'upwards along the curve', 'It does not shift'], 'The inconvenience reduces demand (Figure 14.6, p. 72).'],
+  ['What is privatisation?', ['The transfer of the ownership of assets from the public sector to the private sector', 'The government buying private firms', 'A limit on the quantity produced', 'A tax on private firms'], 'Definition, p. 75.'],
+  ['What is nationalisation?', ['The purchase of private sector assets or businesses by the government', 'The sale of state-owned firms to shareholders', 'Free provision of public goods', 'A minimum wage'], 'Definition, p. 76.'],
+  ['What is a free rider?', ['Someone who benefits from public goods without paying for them', 'Someone who rides the BTS at a discount', 'A firm that receives a subsidy', 'A worker paid the minimum wage'], 'Definition, p. 77.'],
+  ['Which is an example of a quota?', ['A limit of 240 fishing days a year for each trawler', 'A ฿5 tax on sugary drinks', 'Free health care', 'A maximum price on diesel'], 'A limit on the quantity that can be produced or traded (p. 77).'],
+];
+let qSet = [], qIdx = 0, qScore = 0;
+function startQuiz() {
+  qSet = shuffle(QUIZ.map((_, i) => i)).slice(0, 10).map((i) => ({ i, opts: shuffle(QUIZ[i][1]) }));
+  qIdx = 0; qScore = 0; renderQ();
+}
+function renderQ() {
+  const card = $('#quizCard');
+  if (qIdx >= qSet.length) {
+    card.innerHTML = `<h2>Quick quiz: finished</h2><div class="score">${qScore} / 10</div><p>${qScore >= 8 ? 'Excellent. You are ready for the workbook.' : qScore >= 6 ? 'Good. Check the ones you missed in Chapter 14, pp. 67–78.' : 'Reread pp. 67–78, then try a new set.'}</p><button class="btn primary" id="again">Try a new set of 10</button>`;
+    $('#again').addEventListener('click', startQuiz);
+    markDone('quiz', 't4', 'Quick quiz', `${qScore}/10`);
+    return;
+  }
+  const q = QUIZ[qSet[qIdx].i], opts = qSet[qIdx].opts;
+  card.innerHTML = `<div class="qmeta">Question ${qIdx + 1} of 10 · Score ${qScore}</div><h3 style="font-size:19px">${q[0]}</h3><div id="opts"></div><div class="fb" id="qFb"></div><div class="row" style="margin-top:10px"><button class="btn primary" id="qNext" style="display:none">${qIdx + 1 < 10 ? 'Next question ▶' : 'See my score ▶'}</button></div>`;
+  let answered = false;
+  opts.forEach((o, j) => {
+    const b = document.createElement('button'); b.className = 'opt'; b.dataset.o = o;
+    b.innerHTML = `<span class="k">${'ABCD'[j]}</span>${o}`;
+    b.addEventListener('click', () => {
+      if (answered) return; answered = true;
+      const correct = o === q[1][0];
+      if (correct) { qScore++; b.classList.add('ok'); fb($('#qFb'), 'ok', '<strong>Correct.</strong> ' + q[2]); }
+      else {
+        b.classList.add('no');
+        $$('.opt', card).forEach((x) => { if (x.dataset.o === q[1][0]) x.classList.add('ok'); });
+        fb($('#qFb'), 'no', '<strong>Not this time.</strong> ' + q[2]);
+      }
+      $('#qNext').style.display = 'inline-block';
+    });
+    $('#opts').appendChild(b);
+  });
+  $('#qNext').addEventListener('click', () => { qIdx++; renderQ(); });
+}
+startQuiz();
+</script>
+</body>
+</html>
