@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.9 Market Failure · SISB IGCSE Economics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="sisb-tracker.js"></script>
+<script src="sisb-dragdrop.js"></script>
+<style>
+
+:root{
+  --navy:#002F6C; --blue:#008BCC; --orange:#FF8F1C; --dorange:#B85C00; --red:#C8102E; --green:#1B7F3B;
+  --ink:#1F2937; --muted:#6B7280; --line:#D6DEE8; --bg:#F3F6FA; --card:#FFFFFF;
+  --pale-blue:#E6F3FA; --pale-orange:#FFF1E2; --pale-red:#FBEAEC; --pale-green:#E9F5EC; --pale-navy:#E8EDF4;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Lato,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.5}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+header.top{background:var(--navy);color:#fff;padding:14px 16px 0}
+.wrap{max-width:1120px;margin:0 auto}
+.brandrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo-tile{background:#fff;border-radius:10px;padding:7px 10px;display:flex;align-items:center;flex:none}
+.logo-tile img{display:block;height:56px;width:auto}
+@media (max-width:520px){.logo-tile img{height:44px}}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9CC9EA;font-weight:700}
+h1{margin:2px 0 0;font-size:26px;font-weight:900}
+.sub{color:#C9D6E8;font-size:14px;margin:2px 0 10px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:6px;-webkit-overflow-scrolling:touch}
+.tab{background:transparent;border:0;color:#C9D6E8;padding:10px 14px;border-radius:10px 10px 0 0;font-weight:700;white-space:nowrap;display:flex;gap:8px;align-items:center}
+.tab .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.15);font-size:12px}
+.tab.on{background:var(--bg);color:var(--navy)}
+.tab.on .n{background:var(--orange);color:#fff}
+.tab.done .n{background:var(--green);color:#fff}
+.progress{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.progress .wrap{display:flex;align-items:center;gap:12px;padding:8px 16px;font-size:14px;color:var(--muted)}
+.bar{flex:1;height:8px;background:var(--pale-navy);border-radius:99px;overflow:hidden}
+.bar>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--orange));transition:width .4s}
+main{padding:18px 16px 60px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border-radius:14px;border:1px solid var(--line);padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 6px;color:var(--navy);font-size:21px}
+.card h3{margin:0 0 6px;color:var(--navy);font-size:17px}
+.lead{color:var(--muted);margin:0 0 12px}
+.badge{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.06em;padding:3px 8px;border-radius:99px;text-transform:uppercase}
+.b-th{background:var(--pale-orange);color:var(--dorange)}
+.b-int{background:var(--pale-blue);color:#005B87}
+.btn{border:2px solid var(--navy);background:#fff;color:var(--navy);padding:9px 14px;border-radius:10px;font-weight:700}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.orange{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.sm{padding:6px 10px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--pale-green);border-left:5px solid var(--green)}
+.fb.no{background:var(--pale-red);border-left:5px solid var(--red)}
+.fb.info{background:var(--pale-blue);border-left:5px solid var(--blue)}
+.choice{border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;font-weight:700;color:var(--navy);min-width:120px}
+.choice.ok{border-color:var(--green);background:var(--pale-green)}
+.choice.no{border-color:var(--red);background:var(--pale-red)}
+/* problem tab */
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.tl{border-left:5px solid var(--orange);background:var(--pale-orange);border-radius:10px;padding:12px}
+.tl b{color:var(--navy);display:block}
+.big{font-size:28px;font-weight:900;color:var(--navy)}
+/* shift lab */
+.lab{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+@media (max-width:860px){.lab{grid-template-columns:1fr}}
+.cases{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.case{border:2px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:14px;font-weight:700;color:var(--navy)}
+.case.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.case .fl{font-size:10px;font-weight:900;margin-right:4px;color:var(--dorange)}
+.case.on .fl{color:var(--orange)}
+.chartbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px}
+svg.chart{width:100%;height:auto;display:block;touch-action:manipulation}
+.steps{display:flex;gap:4px;margin:10px 0}
+.st{flex:1;text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding:6px 2px;border-radius:8px;background:var(--pale-navy)}
+.st.on{background:var(--navy);color:#fff}
+.st.done{background:#CFE3F3;color:var(--navy)}
+.readout{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.ro{background:var(--pale-navy);border-radius:8px;padding:6px 8px;text-align:center}
+.ro small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.ro span{font-weight:900;color:var(--navy);font-size:17px}
+.ro.gap span{color:var(--red)}
+.steptext{min-height:150px}
+.steptext .label{font-size:12px;font-weight:900;letter-spacing:.06em;color:var(--orange);text-transform:uppercase}
+.steptext p{margin:6px 0}
+.q{background:var(--pale-blue);border-radius:10px;padding:10px 12px;margin-top:8px}
+.q .row{margin-top:6px}
+.q.nudge{animation:nudge .5s}
+@keyframes nudge{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.choice:disabled{cursor:default}
+.fact{background:var(--pale-orange);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14px}
+.missions{display:grid;gap:6px;margin-top:10px}
+.mi{display:flex;gap:8px;align-items:center;font-size:14px;padding:6px 10px;border-radius:8px;background:var(--pale-navy)}
+.mi .tick{width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;font-size:12px;color:#fff;flex:none}
+.mi.done{background:var(--pale-green)}
+.mi.done .tick{background:var(--green);border-color:var(--green)}
+.free{display:none;gap:10px;flex-wrap:wrap;align-items:center;background:var(--pale-navy);border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:14px}
+.free.on{display:flex}
+.free select,.free input{font-family:inherit;font-size:14px}
+.toggle{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--navy)}
+/* sorter */
+.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;padding:10px;border:2px dashed var(--line);border-radius:12px;background:#fff}
+.chip{background:#fff;border:2px solid var(--navy);color:var(--navy);border-radius:10px;padding:8px 10px;font-weight:700;font-size:14px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;max-width:100%}
+.chip small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.chip.sel{outline:4px solid var(--orange);outline-offset:1px}
+.chip.ok{border-color:var(--green);background:var(--pale-green)}
+.chip.no{border-color:var(--red);background:var(--pale-red)}
+.chip.ghost{position:fixed;pointer-events:none;z-index:999;opacity:.9;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.bins{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+@media (max-width:860px){.bins{grid-template-columns:repeat(2,1fr)}}
+.bin{border-radius:12px;padding:8px;min-height:150px;display:flex;flex-direction:column;gap:6px;border:2px solid var(--line)}
+.bin.hover{border-color:var(--orange)}
+.bin h4{margin:0 0 4px;font-size:15px;text-align:center}
+.bin.d{background:var(--pale-blue)} .bin.d h4{color:#005B87}
+.bin.s{background:var(--pale-orange)} .bin.s h4{color:var(--dorange)}
+.explain{font-size:14px;margin-top:10px}
+.explain li{margin-bottom:4px}
+/* order */
+.slots{display:grid;gap:6px;margin:10px 0}
+.slot{display:flex;gap:10px;align-items:center;min-height:44px;border:2px dashed var(--line);border-radius:10px;padding:6px 10px;background:#fff}
+.slot .num{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;flex:none}
+.slot.filled{border-style:solid;border-color:var(--navy);cursor:pointer}
+.slot.ok{border-color:var(--green);background:var(--pale-green)}
+.slot.no{border-color:var(--red);background:var(--pale-red)}
+.pool{display:grid;gap:6px}
+.pcard{text-align:left;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-weight:700;color:var(--ink)}
+.pcard:disabled{opacity:.25}
+/* quiz */
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;margin:6px 0;font-weight:700;color:var(--ink)}
+.opt .k{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--pale-navy);color:var(--navy);margin-right:8px;font-size:13px}
+.opt.ok{border-color:var(--green);background:var(--pale-green)}
+.opt.no{border-color:var(--red);background:var(--pale-red)}
+.score{font-size:40px;font-weight:900;color:var(--navy)}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---- 2.6/2.7 additions ---- */
+.bins{grid-template-columns:repeat(2,1fr)}
+.bin{min-height:190px}
+.bin.i{background:var(--pale-blue)} .bin.i h4{color:#005B87}
+.bin.e{background:var(--pale-orange)} .bin.e h4{color:var(--dorange)}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:#fff;color:var(--navy);padding:8px 14px;font-weight:700}
+.seg button.on{background:var(--navy);color:#fff}
+.readout4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.rev-bar{position:relative;height:26px;background:var(--pale-navy);border-radius:8px;overflow:hidden;margin-top:6px}
+.rev-bar>span{position:absolute;left:0;top:0;bottom:0;background:var(--blue);transition:width .15s}
+.rev-bar>i{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--orange)}
+.rev-bar.up>span{background:var(--green)} .rev-bar.down>span{background:var(--red)}
+input[type=range]{width:100%;height:36px;accent-color:var(--orange)}
+.slider-ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:-4px}
+.pillrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.note{font-size:13px;color:var(--muted)}
+.formula{background:var(--pale-navy);border-radius:10px;padding:10px 12px;font-weight:900;color:var(--navy);margin:8px 0}
+.inline-q{margin:10px 0 4px;font-weight:700}
+.chart-note{font-size:12px;color:var(--muted);padding:2px 8px 6px}
+
+/* ---- 2.8 additions ---- */
+.bins{grid-template-columns:repeat(2,1fr)}
+.bin{min-height:200px}
+.bin.i{background:var(--pale-green)} .bin.i h4{color:var(--green)}
+.bin.e{background:var(--pale-red)} .bin.e h4{color:var(--red)}
+.bin.over{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,143,28,.25)}
+.bin-drop{display:flex;flex-direction:column;gap:6px;flex:1;min-height:80px}
+.item-card{background:#fff;border:2px solid var(--navy);color:var(--ink);border-radius:10px;padding:8px 10px;font-weight:700;font-size:14px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;max-width:100%;line-height:1.35}
+.bank .item-card{flex:1 1 260px}
+.item-card.dragging{box-shadow:0 10px 24px rgba(0,0,0,.25);opacity:.95;cursor:grabbing}
+.item-card.sel{outline:4px solid var(--orange);outline-offset:1px}
+.item-card.ok{border-color:var(--green);background:#fff}
+.item-card.no{border-color:var(--red);background:var(--pale-red)}
+.item-card.locked{cursor:default}
+.seg button{font-size:14px}
+.orgcard,.r2card{border:2px solid var(--navy);border-radius:12px;padding:14px 16px;background:var(--pale-navy);margin:8px 0 10px}
+.orgcard .nm,.r2card .nm{font-size:20px;font-weight:900;color:var(--navy)}
+.orgcard p,.r2card p{margin:4px 0 0}
+.sectors{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sector{border-radius:12px;padding:10px;min-height:160px;border:2px solid var(--line)}
+.sector h4{margin:0;font-size:15px}
+.sector small{color:var(--muted);font-size:12px;display:block;margin-bottom:6px}
+.sector.priv{background:var(--pale-orange)} .sector.priv h4{color:var(--dorange)}
+.sector.pub{background:var(--pale-blue)} .sector.pub h4{color:#005B87}
+.pill{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700;margin:2px 2px 0 0}
+.keyrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.keyrow .k{font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px}
+.k5{background:#CFE8D6;color:#11592A}.k4{background:#DDEFD0;color:#3D6B12}.k3{background:#FFF1C9;color:#7A5A00}.k2{background:#FFE0C2;color:#8A4300}.k1{background:#F8D3D8;color:#8A0F22}
+.cty{border:2px solid var(--navy);border-radius:12px;padding:12px 14px;background:var(--pale-navy);margin-bottom:10px}
+.cty .nm{font-size:20px;font-weight:900;color:var(--navy)}
+.cty .nums{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.cty .nums div{background:#fff;border-radius:8px;padding:6px 8px;text-align:center}
+.cty .nums small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.cty .nums span{font-weight:900;color:var(--navy);font-size:18px}
+.catbtns{display:flex;flex-wrap:wrap;gap:6px}
+.catbtns .choice{min-width:0;padding:8px 10px;font-size:14px}
+.think-q{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.think-q:first-child{border-top:0;margin-top:0;padding-top:0}
+.think-q textarea{width:100%;min-height:70px;font-family:inherit;font-size:15px;border:2px solid var(--line);border-radius:10px;padding:8px 10px}
+.think-q textarea:focus{outline:none;border-color:var(--blue)}
+.think-q .hint{font-size:13px;color:var(--muted)}
+.chk{background:var(--pale-blue);border-radius:10px;padding:10px 12px;margin-top:8px}
+.chk p{margin:0 0 6px;font-weight:700}
+.chk .row .choice{min-width:0;font-size:14px;text-align:left}
+.slot .txt{flex:1}
+.conn{background:#FFE7C7;color:var(--dorange);padding:0 3px;border-radius:4px}
+.model{background:var(--pale-green);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.case.done{border-color:var(--green)}
+.case.done::after{content:" ✓";color:var(--green)}
+.case.on.done::after{color:#9FE0B2}
+.qmeta{font-size:13px;color:var(--muted);margin-bottom:4px}
+@media (max-width:620px){.sectors{grid-template-columns:1fr}.bins{grid-template-columns:1fr}}
+
+#labB{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+@media (max-width:860px){#labB{grid-template-columns:1fr}}
+
+/* ---- 2.9 additions ---- */
+.bins.bins4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:980px){.bins.bins4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.bins.bins4{grid-template-columns:1fr}}
+.bin.pg{background:var(--pale-blue)} .bin.pg h4{color:#005B87}
+.bin.mg{background:var(--pale-green)} .bin.mg h4{color:var(--green)}
+.bin.dg{background:var(--pale-red)} .bin.dg h4{color:var(--red)}
+.bin.mo{background:var(--pale-orange)} .bin.mo h4{color:var(--dorange)}
+.bin h4 small{font-weight:400;font-size:12px;color:var(--muted)}
+.keyrow .kp{background:#D5DEEC;color:#002F6C}
+.keyrow .kx{background:#FFE0C2;color:#8A4300}
+.keyrow .kf{background:#CFE8F6;color:#005B87}
+.keyrow .kb{background:#CFE8D6;color:#11592A}
+.keyrow .kprice{background:#F8D3D8;color:#8A0F22}
+.sortrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:var(--pale-navy);margin:6px 0}
+.sortrow .txt{flex:1 1 100%;font-weight:700;font-size:15px}
+.sortrow .choice{min-width:0;padding:6px 10px;font-size:14px}
+.sortrow.ok{background:var(--pale-green)}
+.verdict{font-size:20px;font-weight:900;padding:8px 12px;border-radius:10px;text-align:center;margin-top:8px}
+.verdict.burn{background:#FFE0C2;color:#8A4300}
+.verdict.fresh{background:#CFE8D6;color:#11592A}
+.verdict.buy{background:#CFE8D6;color:#11592A}
+.verdict.nobuy{background:#F8D3D8;color:#8A0F22}
+.sl-label{display:flex;justify-content:space-between;font-weight:700;color:var(--navy);margin-top:8px}
+.sl-label span:last-child{font-size:20px;font-weight:900}
+.task{border:2px dashed var(--line);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:15px}
+.task.done{border-style:solid;border-color:var(--green);background:var(--pale-green)}
+.task .tk{font-weight:900;color:var(--orange);margin-right:6px}
+.task.done .tk{color:var(--green)}
+.calc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:700;font-size:17px;color:var(--navy);margin:6px 0}
+.calc .box{background:#fff;border:2px solid var(--line);border-radius:8px;padding:4px 10px;min-width:70px;text-align:center}
+.calc .box.p{border-color:#7F95B8}.calc .box.x{border-color:var(--orange)}.calc .box.b{border-color:var(--green)}
+.testq{background:var(--pale-blue);border-radius:10px;padding:10px 12px;margin-top:8px}
+.testq p{margin:0 0 6px;font-weight:700}
+.testq .row .choice{min-width:0;font-size:14px;text-align:left}
+
+.lab>.card:last-child{position:sticky;top:52px;align-self:start}
+@media (max-width:860px){.lab>.card:last-child{position:static}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brandrow">
+      <div class="logo-tile"><img src="data:image/png;base64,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" alt="SISB School Nonthaburi"></div>
+      <div>
+        <div class="kicker">IGCSE Economics 0455 · Unit 2 · Topic 2.9</div>
+        <h1>Market Failure</h1>
+      </div>
+    </div>
+    <p class="sub">When demand and supply get it wrong: who pays, who gains, and what the market will not make. Textbook Chapter 13, pp. 60–65.</p>
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-tab="0" id="t0"><span class="n">1</span>The problem</button>
+      <button class="tab" data-tab="1" id="t1"><span class="n">2</span>Market Failure Lab</button>
+      <button class="tab" data-tab="2" id="t2"><span class="n">3</span>Sort it</button>
+      <button class="tab" data-tab="3" id="t3"><span class="n">4</span>Order it</button>
+      <button class="tab" data-tab="4" id="t4"><span class="n">5</span>Quick quiz</button>
+    </nav>
+  </div>
+</header>
+<div class="progress"><div class="wrap"><span id="progTxt">0 / 5 activities</span><div class="bar"><span id="progBar"></span></div></div></div>
+
+<main class="wrap">
+<!-- ============ TAB 1: THE PROBLEM ============ -->
+<section class="panel on" id="p0">
+  <div class="card">
+    <span class="badge b-th">Thailand</span>
+    <h2>Who pays for the smoke?</h2>
+    <p class="lead">Every cool season, a grey haze of PM2.5 dust covers Bangkok and Nonthaburi. Nobody chooses to breathe it.</p>
+    <div class="timeline">
+      <div class="tl"><b>2024</b><strong>12.3 million</strong> Thais are treated for illnesses linked to air pollution.</div>
+      <div class="tl"><b>24 Jan 2025</b>PM2.5 in Bangkok reaches <strong>108 µg/m³</strong>. The city closes <strong>352 schools</strong>.</div>
+      <div class="tl"><b>25–31 Jan 2025</b>The government sets aside about <strong>฿140 million</strong> to make BTS, MRT and bus rides <strong>free for a week</strong>, so fewer people drive.</div>
+      <div class="tl"><b>16 Nov 2026</b>The smog season is back: <strong>10 areas</strong> of Bangkok are above the Thai safety standard.</div>
+    </div>
+    <div class="chartbox"><div id="pmChart"></div><div class="chart-note">PM2.5 in µg/m³ (micrograms per cubic metre of air). The Thai standard and the WHO guideline are 24-hour averages.</div></div>
+    <p class="note">Sources: NESDC via The Nation (26 Feb 2025); Bangkok Metropolitan Administration via AFP (24 Jan 2025); Bangkok Post (2025); The Nation (16 Nov 2026).</p>
+  </div>
+
+  <div class="card">
+    <h3>Think first</h3>
+    <p class="lead">Write your own answer before you look. There are no definitions yet. That is the point.</p>
+    <div id="think"></div>
+  </div>
+
+  <div class="card" id="nameCard" style="display:none">
+    <h3>Now it has a name</h3>
+    <p><strong>Private costs</strong> are the costs paid by the person or firm that makes the decision: the farmer's own workers and fuel.</p>
+    <p><strong>External costs</strong> are the bad side-effects paid by <strong>third parties</strong> (people outside the decision), and nobody pays them back: your hospital bill, your air purifier, your lost school day.</p>
+    <div class="formula">Social cost = private costs + external costs</div>
+    <p>The <strong>social cost</strong> is the true, full cost to society. When the farmer looks only at his private costs, the market makes too much smoke. This is <strong>market failure</strong>: the market forces of demand and supply fail to allocate resources efficiently, and cause external costs or external benefits (textbook p. 60).</p>
+    <p class="inline-q">Quick check: tap the right answer.</p>
+    <div id="checks"></div>
+    <div class="fb" id="checkFb"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" id="toLab" style="display:none">Go to the Market Failure Lab →</button></div>
+  </div>
+</section>
+
+<!-- ============ TAB 2: LAB ============ -->
+<section class="panel" id="p1">
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div><h2 style="margin:0">Market Failure Lab</h2><p class="lead" style="margin:0">Two missions. Finish both to complete the activity. All baht values in the Lab are illustrative.</p></div>
+      <div class="seg" id="modeSeg"><button class="on" id="modeA">1 · Burning cane</button><button id="modeB">2 · HPV vaccine</button></div>
+    </div>
+    <div class="missions">
+      <div class="mi" id="m1"><span class="tick">✓</span><span id="m1t">Mission 1: count the costs of burning sugarcane (step 1 of 4)</span></div>
+      <div class="mi" id="m2"><span class="tick">✓</span><span id="m2t">Mission 2: count the benefits of a vaccine (step 1 of 4)</span></div>
+    </div>
+  </div>
+
+  <div id="labA" class="lab">
+    <div class="card" style="margin:0">
+      <div class="steps" id="aSteps"><div class="st on">1 Sort</div><div class="st">2 Add up</div><div class="st">3 Penalty</div><div class="st">4 Real life</div></div>
+      <div class="orgcard"><div class="nm">A sugarcane farm in Isaan</div><p>The farmer can <strong>burn</strong> the field first (leaves gone, cutting is fast) or <strong>cut it fresh</strong> (slower, more workers). He chooses the cheaper way <em>for him</em>.</p></div>
+      <div class="steptext" id="aBody"></div>
+    </div>
+    <div class="card" style="margin:0">
+      <h3>Cost of harvesting 1 tonne of cane</h3>
+      <div class="chartbox"><div id="aChart"></div></div>
+      <div class="keyrow"><span class="k kp">Private cost (farmer pays)</span><span class="k kx">External cost (others pay)</span><span class="k kf">Penalty (farmer pays)</span></div>
+      <div class="fact" id="aFact" style="display:none"></div>
+    </div>
+  </div>
+
+  <div id="labB" class="lab" style="display:none">
+    <div class="card" style="margin:0">
+      <div class="steps" id="bSteps"><div class="st on">1 Sort</div><div class="st">2 Add up</div><div class="st">3 Price</div><div class="st">4 Real life</div></div>
+      <div class="orgcard"><div class="nm">One dose of HPV vaccine</div><p>It protects a girl from the virus that causes most cervical cancers. A family decides whether to pay for it.</p></div>
+      <div class="steptext" id="bBody"></div>
+    </div>
+    <div class="card" style="margin:0">
+      <h3>Benefit of one dose, and its price</h3>
+      <div class="chartbox"><div id="bChart"></div></div>
+      <div class="keyrow"><span class="k kp">Private benefit (the girl and her family)</span><span class="k kb">External benefit (everyone else)</span><span class="k kprice">Price the family pays</span></div>
+      <div class="fact" id="bFact" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TAB 3: SORT ============ -->
+<section class="panel" id="p2">
+  <div class="card">
+    <h2>Sort it</h2>
+    <div id="sortR1">
+      <p class="lead"><strong>Round 1.</strong> Drag each card into a box, or tap a card and then tap a box. What causes the market failure?</p>
+      <div class="bank drop-pool" id="bank"></div>
+      <div class="bins bins4">
+        <div class="bin pg" data-bin="P"><h4>PUBLIC GOOD<br><small>Nobody can be stopped from using it · Not provided by the market</small></h4><div class="bin-drop"></div></div>
+        <div class="bin mg" data-bin="M"><h4>MERIT GOOD<br><small>External benefits · Under-consumed</small></h4><div class="bin-drop"></div></div>
+        <div class="bin dg" data-bin="D"><h4>DEMERIT GOOD<br><small>External costs · Over-consumed</small></h4><div class="bin-drop"></div></div>
+        <div class="bin mo" data-bin="X"><h4>MONOPOLY POWER<br><small>One seller · Higher prices or less supply</small></h4><div class="bin-drop"></div></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn primary" id="sortCheck">Check</button><button class="btn" id="sortReset">Shuffle and restart</button></div>
+      <div class="fb" id="sortFb"></div>
+    </div>
+    <div id="sortR2" style="display:none">
+      <p class="lead"><strong>Round 2. The public good test.</strong> A public good must pass <strong>both</strong> tests: it is <strong>non-excludable</strong> and <strong>non-rivalrous</strong> (textbook p. 63).</p>
+      <div class="steps" id="r2Steps"></div>
+      <div class="r2card" id="r2Card"></div>
+      <div id="r2Qs"></div>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="r2Next" style="display:none">Next item ▶</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TAB 4: ORDER ============ -->
+<section class="panel" id="p3">
+  <div class="card">
+    <h2>Order it</h2>
+    <p class="lead">Build the chain of reasoning: cause → effect → effect → outcome. Tap the sentences in the right order. Tap a placed sentence to send it back. Finish all three chains.</p>
+    <div class="cases" id="storyPick"></div>
+    <div class="slots" id="slots"></div>
+    <div class="pool" id="pool"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" id="orderCheck">Check order</button><button class="btn" id="orderReset">Start again</button></div>
+    <div class="fb" id="orderFb"></div>
+  </div>
+</section>
+
+<!-- ============ TAB 5: QUIZ ============ -->
+<section class="panel" id="p4"><div class="card" id="quizCard"></div></section>
+</main>
+<footer>SISB Nonthaburi · Humanities · IGCSE Economics 2.9 Market Failure</footer>
+
+<script>
+/* ---------------- utilities ---------------- */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function track(activity, detail) {
+  try {
+    const T = window.SISB_TRACKER;
+    if (T && typeof T.log === 'function') T.log('2.9', '2.9 Market Failure · ' + activity, detail);
+  } catch (e) { /* tracker unavailable – activity still works */ }
+}
+const done = { problem: false, lab: false, sort: false, order: false, quiz: false };
+function markDone(key, tabId, activity, detail) {
+  if (done[key]) return;
+  done[key] = true;
+  const t = document.getElementById(tabId); if (t) t.classList.add('done');
+  const n = Object.values(done).filter(Boolean).length;
+  $('#progTxt').textContent = n + ' / 5 activities';
+  $('#progBar').style.width = (n * 20) + '%';
+  track(activity, detail);
+}
+function goTab(i) {
+  $$('.tab').forEach((t, k) => t.classList.toggle('on', k === i));
+  $$('.panel').forEach((p, k) => p.classList.toggle('on', k === i));
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+}
+$$('.tab').forEach((t) => t.addEventListener('click', () => goTab(+t.dataset.tab)));
+function fb(el, type, html) { el.className = 'fb show ' + type; el.innerHTML = html; }
+const NS = 'http://www.w3.org/2000/svg';
+function svgEl(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function svgText(parent, x, y, txt, attrs = {}) { const t = svgEl('text', Object.assign({ x, y, 'font-family': 'Lato, sans-serif', 'font-size': 13, fill: '#1F2937' }, attrs), parent); t.textContent = txt; return t; }
+const baht = (v) => '฿' + v.toLocaleString('en-US');
+/* a small multiple-choice question block; onRight() runs once when solved */
+function mcq(parent, q, opts, k, ok, no, onRight, cls = 'chk') {
+  const d = document.createElement('div'); d.className = cls;
+  d.innerHTML = `<p>${q}</p><div class="row"></div><div class="fb"></div>`;
+  let solved = false;
+  opts.forEach((o, j) => {
+    const b = document.createElement('button'); b.className = 'choice'; b.innerHTML = o;
+    b.addEventListener('click', () => {
+      if (solved) return;
+      if (j === k) { solved = true; b.classList.add('ok'); fb($('.fb', d), 'ok', ok); if (onRight) onRight(); }
+      else { b.classList.add('no'); fb($('.fb', d), 'no', no); }
+    });
+    $('.row', d).appendChild(b);
+  });
+  parent.appendChild(d);
+  return d;
+}
+
+/* ================= TAB 1: THE PROBLEM ================= */
+(function pmChart() {
+  const data = [['Bangkok, 24 Jan 2025', 108, '#C8102E'], ['Thai safety standard', 37.5, '#FF8F1C'], ['WHO guideline', 15, '#1B7F3B']];
+  const W = 640, H = 150, L = 170, R = 70, top = 10, rowH = 44;
+  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': 'Bar chart: PM2.5 in Bangkok on 24 January 2025 compared with the Thai standard and the WHO guideline' });
+  data.forEach(([n, v, c], i) => {
+    const y = top + i * rowH;
+    svgText(svg, L - 8, y + 22, n, { 'text-anchor': 'end', 'font-weight': 700, fill: '#002F6C', 'font-size': 14 });
+    const w = (W - L - R) * v / 110;
+    svgEl('rect', { x: L, y: y + 6, width: w, height: 26, rx: 5, fill: c }, svg);
+    svgText(svg, L + w + 6, y + 24, v + ' µg/m³', { 'font-weight': 900, fill: '#002F6C', 'font-size': 14 });
+  });
+  $('#pmChart').appendChild(svg);
+})();
+
+const THINK = [
+  ['A farmer burns his sugarcane field before the harvest because it is quicker and cheaper for him. Who pays for the smoke?',
+   'Not the farmer. The people who breathe the smoke pay: clinic visits, masks, air purifiers and lost school days. The government pays too (about ฿140 million for a week of free trains and buses). These people are <strong>third parties</strong>: they were not part of the farmer\'s decision, and nobody pays them back.'],
+  ['Your family buys an air purifier for your bedroom. Is that a cost of the farmer\'s harvest?',
+   'Yes. It is a real cost caused by the harvest, but <strong>you</strong> pay it, not the farmer. The cost spills over onto people outside the decision.'],
+  ['The farmer only counts the costs he pays himself. Will he choose what is best for everyone?',
+   'No. Burning looks cheapest to him because he ignores the smoke. For society as a whole it can be the most expensive choice. Demand and supply have not used the country\'s resources in the best way.'],
+];
+const thinkEl = $('#think');
+let thinkSeen = 0;
+THINK.forEach(([q, a], i) => {
+  const d = document.createElement('div'); d.className = 'think-q';
+  d.innerHTML = `<p style="margin:0 0 6px"><strong>${i + 1}. ${q}</strong></p>
+    <textarea aria-label="Your answer to question ${i + 1}" placeholder="Write at least 6 words…"></textarea>
+    <div class="row" style="margin-top:6px"><button class="btn sm" disabled>Compare with an economist</button><span class="hint">Write at least 6 words first</span></div>
+    <div class="fb info">${a}</div>`;
+  const ta = $('textarea', d), b = $('button', d), f = $('.fb', d);
+  ta.addEventListener('input', () => { b.disabled = ta.value.trim().split(/\s+/).filter(Boolean).length < 6; $('.hint', d).style.visibility = b.disabled ? 'visible' : 'hidden'; });
+  b.addEventListener('click', () => {
+    if (f.classList.contains('show')) return;
+    f.classList.add('show'); thinkSeen++;
+    if (thinkSeen === THINK.length) { $('#nameCard').style.display = 'block'; $('#nameCard').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); }
+  });
+  thinkEl.appendChild(d);
+});
+
+const CHECKS = [
+  ['The farmer pays workers to cut his cane. What kind of cost is this?', ['Private cost', 'External cost'], 0,
+   'Right: the farmer made the decision and he pays it.', 'Not quite. Who pays the workers?'],
+  ['A child in Bangkok misses school because the smog closes her school. What kind of cost is this?', ['Private cost', 'External cost'], 1,
+   'Right: she is a third party, and nobody pays her back.', 'Not quite. Did the child choose to burn the field?'],
+  ['Which is correct?', ['Social cost = private costs + external costs', 'Social cost = private costs − external costs'], 0,
+   'Right: the social cost is the full cost to everyone.', 'Not quite. The social cost includes every cost, so we add.'],
+  ['Which sentence describes market failure?', ['The market makes too much smoke because the farmer ignores the cost to others', 'The price of sugar rises because demand rises'], 0,
+   'Right: demand and supply fail to allocate resources efficiently.', 'Not quite. A price rising with demand is the market working normally.'],
+];
+let checksRight = 0;
+CHECKS.forEach(([q, opts, k, ok, no]) => mcq($('#checks'), q, opts, k, ok, no, () => { checksRight++; if (checksRight === CHECKS.length) finishProblem(); }));
+function finishProblem() {
+  fb($('#checkFb'), 'ok', '<strong>All four correct.</strong> Next: count the costs yourself in the Market Failure Lab.');
+  $('#toLab').style.display = 'inline-block';
+  markDone('problem', 't0', 'The problem', 'Think first 3/3; checks 4/4');
+}
+$('#toLab').addEventListener('click', () => goTab(1));
+
+/* ================= TAB 2: LAB ================= */
+let mission1 = false, mission2 = false;
+function setMode(b) {
+  $('#modeA').classList.toggle('on', !b); $('#modeB').classList.toggle('on', b);
+  $('#labA').style.display = b ? 'none' : ''; $('#labB').style.display = b ? '' : 'none';
+}
+$('#modeA').addEventListener('click', () => setMode(false));
+$('#modeB').addEventListener('click', () => setMode(true));
+function labCheck() { if (mission1 && mission2) markDone('lab', 't1', 'Market Failure Lab', 'Burning cane 4/4; HPV vaccine 4/4'); }
+function setSteps(id, n) { $$('#' + id + ' .st').forEach((s, k) => { s.className = 'st' + (k < n ? ' done' : k === n ? ' on' : ''); }); }
+
+/* generic stacked bar chart. bars: [{label, parts:[{v, c, t}]}]; line: {v, label} */
+function stackChart(el, bars, max, opts = {}) {
+  el.innerHTML = '';
+  const W = 520, H = 320, L = 64, R = 16, T = 26, B = 46;
+  const s = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': opts.aria || 'Stacked bar chart' });
+  const y = (v) => H - B - v / max * (H - T - B);
+  for (let v = 0; v <= max; v += opts.step || 100) {
+    svgEl('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: '#E3E9F1' }, s);
+    svgText(s, L - 6, y(v) + 4, baht(v), { 'text-anchor': 'end', 'font-size': 12, fill: '#6B7280' });
+  }
+  svgEl('line', { x1: L, x2: W - R, y1: y(0), y2: y(0), stroke: '#002F6C', 'stroke-width': 2 }, s);
+  const slot = (W - L - R) / bars.length, bw = Math.min(120, slot * 0.5);
+  bars.forEach((b, i) => {
+    const x = L + slot * i + (slot - bw) / 2;
+    let acc = 0;
+    b.parts.forEach((p) => {
+      if (!p.v) return;
+      svgEl('rect', { x, y: y(acc + p.v), width: bw, height: y(acc) - y(acc + p.v), fill: p.c, stroke: '#fff', 'stroke-width': 1.5 }, s);
+      if (y(acc) - y(acc + p.v) > 20) svgText(s, x + bw / 2, (y(acc) + y(acc + p.v)) / 2 + 5, (p.t ? p.t + ' ' : '') + baht(p.v), { 'text-anchor': 'middle', 'font-weight': 900, fill: '#fff', 'font-size': 13 });
+      acc += p.v;
+    });
+    if (b.total) svgText(s, x + bw / 2, y(acc) - 8, b.total + baht(acc), { 'text-anchor': 'middle', 'font-weight': 900, fill: '#002F6C', 'font-size': 14 });
+    svgText(s, x + bw / 2, H - B + 20, b.label, { 'text-anchor': 'middle', 'font-weight': 700, fill: '#002F6C', 'font-size': 14 });
+  });
+  if (opts.line) {
+    svgEl('line', { x1: L, x2: W - R, y1: y(opts.line.v), y2: y(opts.line.v), stroke: '#C8102E', 'stroke-width': 3, 'stroke-dasharray': '8 5' }, s);
+    svgText(s, W - R - 4, y(opts.line.v) - 6, opts.line.label + baht(opts.line.v), { 'text-anchor': 'end', 'font-weight': 900, fill: '#C8102E', 'font-size': 13 });
+  }
+  if (opts.title) svgText(s, L, 16, opts.title, { 'font-weight': 700, fill: '#6B7280', 'font-size': 12 });
+  el.appendChild(s);
+}
+
+/* step 1 sorter used by both missions */
+function rowSorter(parent, items, labels, onDone) {
+  let left = items.length;
+  shuffle(items).forEach(([txt, k, why]) => {
+    const r = document.createElement('div'); r.className = 'sortrow';
+    r.innerHTML = `<span class="txt">${txt}</span>`;
+    let solved = false;
+    labels.forEach(([v, l]) => {
+      const b = document.createElement('button'); b.className = 'choice'; b.textContent = l;
+      b.addEventListener('click', () => {
+        if (solved) return;
+        if (v === k) { solved = true; b.classList.add('ok'); r.classList.add('ok'); r.title = why; left--; if (!left) onDone(); }
+        else { b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 900); }
+      });
+      r.appendChild(b);
+    });
+    parent.appendChild(r);
+  });
+}
+
+/* ---- Mission 1: burning cane (illustrative: burn ฿100 private + ฿300 external; fresh ฿200 private) ---- */
+const A = { burnP: 100, burnX: 300, fresh: 200 };
+let aStep = 0, aShowX = false, penalty = 0;
+const C_P = '#002F6C', C_X = '#FF8F1C', C_F = '#008BCC', C_B = '#1B7F3B';
+function drawA() {
+  if (aStep < 2) {
+    stackChart($('#aChart'), [
+      { label: 'Burn first', parts: [{ v: A.burnP, c: C_P }, { v: aShowX ? A.burnX : 0, c: C_X }], total: aShowX ? 'Social cost ' : '' },
+      { label: 'Cut fresh', parts: [{ v: A.fresh, c: C_P }], total: aShowX ? 'Social cost ' : '' },
+    ], 450, { step: 100, aria: 'Cost per tonne of burning compared with cutting fresh', title: aShowX ? 'Social cost = private cost + external cost' : 'So far: only the costs the farmer pays' });
+  } else {
+    stackChart($('#aChart'), [
+      { label: 'Burn first', parts: [{ v: A.burnP, c: C_P }, { v: penalty, c: C_F }], total: 'Farmer pays ' },
+      { label: 'Cut fresh', parts: [{ v: A.fresh, c: C_P }], total: 'Farmer pays ' },
+    ], 450, { step: 100, aria: 'What the farmer compares: his own costs', title: 'What the farmer compares (he never sees the smoke)' });
+  }
+}
+function aGo(n) {
+  aStep = n; setSteps('aSteps', n);
+  $('#m1t').textContent = n < 4 ? `Mission 1: count the costs of burning sugarcane (step ${n + 1} of 4)` : 'Mission 1: count the costs of burning sugarcane (done)';
+  const body = $('#aBody'); body.innerHTML = '';
+  drawA();
+  if (n === 0) {
+    body.innerHTML = '<div class="label">Step 1 · Sort</div><p>Who pays each cost when the farmer <strong>burns</strong> his field?</p><div id="aRows"></div>';
+    rowSorter($('#aRows'), [
+      ['Wages for the workers who cut the cane', 'P', ''], ['Diesel for the farmer\'s truck', 'P', ''], ['Fuel and matches to start the fire', 'P', ''],
+      ['A family in Bangkok buys an air purifier', 'X', ''], ['A child misses school when it closes for smog', 'X', ''], ['A neighbour visits the clinic with asthma', 'X', ''],
+    ], [['P', 'Farmer pays (private)'], ['X', 'Others pay (external)']], () => {
+      aShowX = true; drawA();
+      body.insertAdjacentHTML('beforeend', '<div class="fb show ok"><strong>All six sorted.</strong> The orange part of the chart is the external cost: about ฿300 a tonne in this example. The farmer does not pay it.</div>');
+      const nb = document.createElement('button'); nb.className = 'btn primary'; nb.style.marginTop = '10px'; nb.textContent = 'Step 2: add it up ▶';
+      nb.addEventListener('click', () => aGo(1)); body.appendChild(nb);
+    });
+  } else if (n === 1) {
+    body.innerHTML = `<div class="label">Step 2 · Add up</div><p>Use the chart. Work out the <strong>social cost</strong> of burning one tonne.</p>
+      <div class="calc"><span class="box p">${baht(A.burnP)}</span>+<span class="box x">${baht(A.burnX)}</span>=<span class="box" id="aAns">?</span></div><div id="aQs"></div>`;
+    const qs = $('#aQs');
+    mcq(qs, 'Social cost of burning one tonne:', ['฿200', '฿300', '฿400'], 2, 'Right: ฿100 private + ฿300 external = ฿400.', 'Add the private cost and the external cost.', () => {
+      $('#aAns').textContent = '฿400';
+      mcq(qs, 'Which way is cheaper <em>for the farmer</em>?', ['Burn first (฿100)', 'Cut fresh (฿200)'], 0, 'Right: so he burns.', 'Compare only the navy parts: those are the costs he pays.', () => {
+        mcq(qs, 'Which way is cheaper <em>for society as a whole</em>?', ['Burn first (social cost ฿400)', 'Cut fresh (social cost ฿200)'], 1,
+          'Right. The farmer burns, so society pays ฿400 instead of ฿200 a tonne. Resources are not allocated efficiently: this is <strong>market failure</strong>.', 'Compare the full bars: the social costs.', () => {
+            const nb = document.createElement('button'); nb.className = 'btn primary'; nb.style.marginTop = '10px'; nb.textContent = 'Step 3: try a penalty ▶';
+            nb.addEventListener('click', () => aGo(2)); qs.appendChild(nb);
+          });
+      });
+    });
+  } else if (n === 2) {
+    penalty = 0; drawA();
+    body.innerHTML = `<div class="label">Step 3 · Penalty</div><p>Sugar mills can take money off the price they pay for <strong>burnt</strong> cane. This penalty is now a <strong>private</strong> cost for the farmer.</p>
+      <div class="sl-label"><span>Penalty per tonne of burnt cane</span><span id="penVal">฿0</span></div>
+      <input type="range" id="penSl" min="0" max="300" step="10" value="0" aria-label="Penalty per tonne of burnt cane">
+      <div class="slider-ticks"><span>฿0</span><span>฿100</span><span>฿200</span><span>฿300</span></div>
+      <div class="verdict burn" id="aVerdict">The farmer BURNS</div>
+      <div id="aTasks"></div>`;
+    const sl = $('#penSl');
+    const tasks = $('#aTasks');
+    let tStage = 0;
+    const addTask = (html) => { const t = document.createElement('div'); t.className = 'task'; t.innerHTML = '<span class="tk">Task</span>' + html; tasks.appendChild(t); return t; };
+    let t1 = addTask('Set the penalty to <strong>฿30</strong>. This was the real penalty before 2025.');
+    let t2;
+    const update = () => {
+      penalty = +sl.value; $('#penVal').textContent = baht(penalty); drawA();
+      const burns = A.burnP + penalty < A.fresh;
+      const v = $('#aVerdict'); v.className = 'verdict ' + (burns ? 'burn' : 'fresh');
+      v.textContent = burns ? `The farmer BURNS (฿${A.burnP + penalty} < ฿${A.fresh})` : (A.burnP + penalty === A.fresh ? 'Same cost: the farmer could do either' : `The farmer CUTS FRESH (฿${A.fresh} < ฿${A.burnP + penalty})`);
+      if (tStage === 0 && penalty === 30) {
+        tStage = 1; t1.classList.add('done');
+        mcq(tasks, 'With a ฿30 penalty, does the farmer still burn?', ['Yes', 'No'], 0, 'Yes: ฿130 is still less than ฿200.', 'Look at the verdict box.', () => {
+          t2 = addTask('Now set the penalty to <strong>฿130</strong>. Thailand raised the penalty to ฿130 a tonne in 2025.'); tStage = 2; update();
+        });
+      } else if (tStage === 2 && penalty === 130) {
+        tStage = 3; t2.classList.add('done');
+        mcq(tasks, 'With a ฿130 penalty, what does the farmer do?', ['He still burns', 'He cuts fresh'], 1, 'Right: burning now costs him ฿230, more than ฿200.', 'Look at the verdict box.', () => {
+          mcq(tasks, 'Why does the penalty change his choice?', ['It makes the farmer pay part of the cost of the smoke', 'It makes the smoke less harmful'], 0,
+            'Right. The smoke was an external cost. The penalty turns part of it into a private cost, so he now counts it.', 'The smoke is just as harmful. What changed is who pays.', () => {
+              const nb = document.createElement('button'); nb.className = 'btn primary'; nb.style.marginTop = '10px'; nb.textContent = 'Step 4: what really happened ▶';
+              nb.addEventListener('click', () => aGo(3)); tasks.appendChild(nb);
+            });
+        });
+      }
+    };
+    sl.addEventListener('input', update);
+    update();
+  } else if (n === 3) {
+    const f = $('#aFact'); f.style.display = 'block';
+    f.innerHTML = '<strong>Real life.</strong> In the 2023/24 season about <strong>30%</strong> of the cane sold to Thai sugar mills was burnt. In 2025 the penalty rose from ฿30 to <strong>฿130 a tonne</strong>, and farmers who cut fresh were offered cash help. In the 2025/26 season more than <strong>96%</strong> of cane was cut fresh.<br><span class="note">Sources: Office of the Cane and Sugar Board via The Nation (Jan 2025); Thairath (2026).</span>';
+    body.innerHTML = '<div class="label">Step 4 · Real life</div><p>Read the box on the right, then answer.</p><div id="aLast"></div>';
+    mcq($('#aLast'), 'Before 2025, why did so many farmers burn?', ['They compared only their own private costs', 'Burning was the best choice for everyone'], 0,
+      '<strong>Mission 1 complete.</strong> The farmer ignored the external cost, so the social cost was higher than his private cost.', 'Was burning best for the people breathing the smoke?', () => {
+        setSteps('aSteps', 4); $('#m1t').textContent = 'Mission 1: count the costs of burning sugarcane (done)';
+        mission1 = true; $('#m1').classList.add('done'); labCheck();
+        if (!mission2) { const nb = document.createElement('button'); nb.className = 'btn primary'; nb.style.marginTop = '10px'; nb.textContent = 'Go to Mission 2 ▶'; nb.addEventListener('click', () => setMode(true)); $('#aLast').appendChild(nb); }
+      });
+  }
+}
+aGo(0);
+
+/* ---- Mission 2: HPV vaccine (illustrative: private ฿2,500 + external ฿2,000; price ฿3,000) ---- */
+const Bv = { priv: 2500, ext: 2000 };
+let bStep = 0, bShowX = false, price = 3000;
+function drawB() {
+  stackChart($('#bChart'), [
+    { label: 'Family counts', parts: [{ v: Bv.priv, c: C_P }], total: 'Private ' },
+    { label: 'Society gains', parts: [{ v: Bv.priv, c: C_P }, { v: bShowX ? Bv.ext : 0, c: C_B }], total: bShowX ? 'Social ' : '' },
+  ], 5000, { step: 1000, line: { v: price, label: 'Price ' }, aria: 'Private benefit and social benefit of one vaccine dose compared with its price', title: bShowX ? 'Social benefit = private benefit + external benefit' : 'So far: only the benefit to the family' });
+}
+function bGo(n) {
+  bStep = n; setSteps('bSteps', n);
+  $('#m2t').textContent = n < 4 ? `Mission 2: count the benefits of a vaccine (step ${n + 1} of 4)` : 'Mission 2: count the benefits of a vaccine (done)';
+  const body = $('#bBody'); body.innerHTML = '';
+  if (n !== 2) price = 3000;
+  drawB();
+  if (n === 0) {
+    body.innerHTML = '<div class="label">Step 1 · Sort</div><p>A girl has the vaccine. Who gets each benefit?</p><div id="bRows"></div>';
+    rowSorter($('#bRows'), [
+      ['She is protected against the virus', 'P', ''], ['Her parents worry less about her health', 'P', ''], ['She is less likely to miss school or work through illness', 'P', ''],
+      ['Fewer people catch the virus from others', 'X', ''], ['Hospitals treat fewer cancer patients, so doctors have more time for others', 'X', ''], ['The government spends less tax money on cancer treatment', 'X', ''],
+    ], [['P', 'Her family (private)'], ['X', 'Others (external)']], () => {
+      bShowX = true; drawB();
+      body.insertAdjacentHTML('beforeend', '<div class="fb show ok"><strong>All six sorted.</strong> The green part of the chart is the external benefit. The family does not count it when it decides.</div>');
+      const nb = document.createElement('button'); nb.className = 'btn primary'; nb.style.marginTop = '10px'; nb.textContent = 'Step 2: add it up ▶';
+      nb.addEventListener('click', () => bGo(1)); body.appendChild(nb);
+    });
+  } else if (n === 1) {
+    body.innerHTML = `<div class="label">Step 2 · Add up</div><p>Work out the <strong>social benefit</strong> of one dose.</p>
+      <div class="calc"><span class="box p">${baht(Bv.priv)}</span>+<span class="box b">${baht(Bv.ext)}</span>=<span class="box" id="bAns">?</span></div><div id="bQs"></div>`;
+    const qs = $('#bQs');
+    mcq(qs, 'Social benefit of one dose:', ['฿2,000', '฿2,500', '฿4,500'], 2, 'Right: ฿2,500 private + ฿2,000 external = ฿4,500.', 'Add the private benefit and the external benefit.', () => {
+      $('#bAns').textContent = '฿4,500';
+      mcq(qs, 'Who gains more from one dose?', ['The family alone (฿2,500)', 'Society as a whole (฿4,500)'], 1, 'Right: the social benefit is bigger than the private benefit.', 'Compare the two bars.', () => {
+        const nb = document.createElement('button'); nb.className = 'btn primary'; nb.style.marginTop = '10px'; nb.textContent = 'Step 3: change the price ▶';
+        nb.addEventListener('click', () => bGo(2)); qs.appendChild(nb);
+      });
+    });
+  } else if (n === 2) {
+    price = 3000; drawB();
+    body.innerHTML = `<div class="label">Step 3 · Price</div><p>The family buys the vaccine only if its <strong>private benefit</strong> is at least as big as the price.</p>
+      <div class="sl-label"><span>Price the family pays</span><span id="prVal">฿3,000</span></div>
+      <input type="range" id="prSl" min="0" max="4000" step="100" value="3000" aria-label="Price of one dose">
+      <div class="slider-ticks"><span>฿0</span><span>฿1,000</span><span>฿2,000</span><span>฿3,000</span><span>฿4,000</span></div>
+      <div class="verdict nobuy" id="bVerdict">The family does NOT buy</div>
+      <div id="bTasks"></div>`;
+    const sl = $('#prSl'), tasks = $('#bTasks');
+    let tStage = 0, t2, t3;
+    const addTask = (html) => { const t = document.createElement('div'); t.className = 'task'; t.innerHTML = '<span class="tk">Task</span>' + html; tasks.appendChild(t); return t; };
+    const update = () => {
+      price = +sl.value; $('#prVal').textContent = baht(price); drawB();
+      const buys = price <= Bv.priv;
+      const v = $('#bVerdict'); v.className = 'verdict ' + (buys ? 'buy' : 'nobuy');
+      v.textContent = buys ? 'The family BUYS the vaccine' : 'The family does NOT buy';
+      if (tStage === 1 && price <= Bv.priv) {
+        tStage = 2; t2.classList.add('done');
+        mcq(tasks, 'What is the highest price the family will pay?', ['฿2,000', '฿2,500', '฿4,500'], 1, 'Right: the same as its private benefit, ฿2,500.', 'Move the slider slowly and watch when the verdict changes.', () => {
+          t3 = addTask('Set the price to <strong>฿0</strong>. Thailand gives this vaccine free to Grade 5 girls in school.'); tStage = 3; update();
+        });
+      } else if (tStage === 3 && price === 0) {
+        tStage = 4; t3.classList.add('done');
+        tasks.insertAdjacentHTML('beforeend', '<div class="fb show ok">At ฿0 every family that sees any benefit will say yes. More girls are protected, and so is everyone around them.</div>');
+        const nb = document.createElement('button'); nb.className = 'btn primary'; nb.style.marginTop = '10px'; nb.textContent = 'Step 4: what really happens ▶';
+        nb.addEventListener('click', () => bGo(3)); tasks.appendChild(nb);
+      }
+    };
+    addTask('The price is <strong>฿3,000</strong> (illustrative). Answer the questions.').classList.add('done');
+    mcq(tasks, 'At ฿3,000, does the family buy the vaccine?', ['Yes', 'No'], 1, 'Right: ฿3,000 is more than the ฿2,500 private benefit.', 'Look at the verdict box.', () => {
+      mcq(tasks, 'Is the vaccine worth more to <em>society</em> than ฿3,000?', ['Yes: ฿4,500', 'No'], 0,
+        'Right. Society would gain, but the family says no. So too few people have the vaccine: it is <strong>under-consumed</strong>.', 'Look at the "Society gains" bar.', () => {
+          t2 = addTask('Lower the price until the family <strong>buys</strong>.'); tStage = 1; update();
+        });
+    });
+    sl.addEventListener('input', update);
+    update();
+  } else if (n === 3) {
+    const f = $('#bFact'); f.style.display = 'block';
+    f.innerHTML = '<strong>Real life.</strong> Since 2017 Thai schools have given the HPV vaccine <strong>free</strong> to girls in Grade 5. In 2023 the Ministry of Public Health planned more than <strong>a million doses</strong> for girls and young women aged 11–20.<br><span class="note">Sources: Ministry of Public Health via Bangkok Post (Dec 2023); WHO school vaccination case study, Thailand.</span>';
+    body.innerHTML = '<div class="label">Step 4 · Real life</div><p>Read the box on the right, then answer.</p><div id="bLast"></div>';
+    mcq($('#bLast'), 'Without help from the government, a vaccine like this would be…', ['Under-consumed', 'Over-consumed'], 0,
+      '<strong>Mission 2 complete.</strong> Families count only the private benefit, so fewer people buy it than is best for society. Economists call goods like this <strong>merit goods</strong> (more in the next lesson).', 'Would families buy more or less than is best for society?', () => {
+        setSteps('bSteps', 4); $('#m2t').textContent = 'Mission 2: count the benefits of a vaccine (done)';
+        mission2 = true; $('#m2').classList.add('done'); labCheck();
+        if (!mission1) { const nb = document.createElement('button'); nb.className = 'btn primary'; nb.style.marginTop = '10px'; nb.textContent = 'Go to Mission 1 ▶'; nb.addEventListener('click', () => setMode(false)); $('#bLast').appendChild(nb); }
+      });
+  }
+}
+bGo(0);
+
+/* ================= TAB 3: SORT ================= */
+const CARDS = [
+  ['Flood embankments along the Chao Phraya in Nonthaburi', 'P', 'They protect every house behind them, whether the owner pays or not.'],
+  ['Street lights on Rattanathibet Road', 'P', 'Everyone on the road gets the light, and one more driver does not make it darker.'],
+  ['The lighthouse at Phromthep Cape, Phuket', 'P', 'Every passing ship can see it. Nobody can be charged.'],
+  ['National defence by the Royal Thai Armed Forces', 'P', 'It protects everyone in Thailand at the same time.'],
+  ['Free HPV vaccine for Grade 5 girls', 'M', 'It protects the girl and the people around her: external benefits.'],
+  ['A public library', 'M', 'Readers gain, and a better-educated society gains too.'],
+  ['A first-aid training course for café staff', 'M', 'Customers and passers-by benefit if staff can help in an emergency (p. 62).'],
+  ['Education at school', 'M', 'Educated workers help the whole economy. Some families would buy too little.'],
+  ['Vapes (e-cigarettes)', 'D', 'Harm to users, second-hand vapour and health-care costs. Sale is banned in Thailand.'],
+  ['Very sweet bubble tea', 'D', 'Too much sugar leads to illness that the health system pays to treat.'],
+  ['Alcohol', 'D', 'Drink-driving accidents and violence hurt third parties.'],
+  ['Online gambling', 'D', 'Debts and stress can harm the gambler\'s family.'],
+  ['The only ferry to an island raises its fare every year, because there is no other way to get there (illustrative)', 'X', 'One seller with no competition can charge higher prices.'],
+  ['Apple was accused in 2024 of making it hard for iPhone users to switch to rival products (textbook p. 65)', 'X', 'Keeping prices high and choice low by blocking competition.'],
+];
+const BINNAME = { P: 'Public good', M: 'Merit good', D: 'Demerit good', X: 'Monopoly power' };
+let selCard = null, downInfo = null;
+function buildSort() {
+  const bank = $('#bank'); bank.innerHTML = '';
+  $$('#sortR1 .bin-drop').forEach((b) => (b.innerHTML = ''));
+  shuffle(CARDS.map((_, i) => i)).forEach((i) => {
+    const c = document.createElement('div'); c.className = 'item-card'; c.dataset.i = i; c.dataset.k = CARDS[i][1];
+    c.textContent = CARDS[i][0]; bank.appendChild(c);
+  });
+  $('#sortFb').className = 'fb';
+}
+buildSort();
+/* Tap support on top of sisb-dragdrop.js: a short pointer press with no movement is a tap. */
+window.addEventListener('pointerdown', (e) => {
+  const it = e.target.closest && e.target.closest('.item-card');
+  downInfo = it ? { it, x: e.clientX, y: e.clientY, parent: it.parentNode, next: it.nextSibling } : null;
+}, true);
+document.addEventListener('pointerup', (e) => {
+  if (downInfo) {
+    const d = downInfo; downInfo = null;
+    const moved = Math.hypot(e.clientX - d.x, e.clientY - d.y);
+    if (moved < 8) {
+      d.parent.insertBefore(d.it, d.next && d.next.parentNode === d.parent ? d.next : null);
+      if (d.it.classList.contains('locked')) return;
+      if (selCard === d.it) { d.it.classList.remove('sel'); selCard = null; }
+      else { if (selCard) selCard.classList.remove('sel'); selCard = d.it; d.it.classList.add('sel'); }
+    } else {
+      if (selCard) { selCard.classList.remove('sel'); selCard = null; }
+      if (d.it.classList.contains('locked')) d.parent.insertBefore(d.it, d.next && d.next.parentNode === d.parent ? d.next : null);
+      d.it.classList.remove('no');
+    }
+    return;
+  }
+  if (!selCard) return;
+  const bin = e.target.closest && e.target.closest('.bin');
+  const pool = e.target.closest && e.target.closest('.drop-pool');
+  if (bin) { $('.bin-drop', bin).appendChild(selCard); selCard.classList.remove('no'); }
+  else if (pool) { pool.appendChild(selCard); selCard.classList.remove('no'); }
+  else return;
+  selCard.classList.remove('sel'); selCard = null;
+});
+$('#sortCheck').addEventListener('click', () => {
+  const left = $$('#bank .item-card').length;
+  let right = 0, wrong = 0;
+  $$('#sortR1 .bin').forEach((bin) => $$('.item-card', bin).forEach((c) => {
+    if (c.classList.contains('locked')) { right++; return; }
+    if (c.dataset.k === bin.dataset.bin) { c.classList.add('ok', 'locked'); c.title = CARDS[c.dataset.i][2]; right++; }
+    else { c.classList.add('no'); wrong++; }
+  }));
+  if (right === CARDS.length) {
+    const why = CARDS.map((c) => `<li><strong>${BINNAME[c[1]]}:</strong> ${c[0].replace(/ \((illustrative|textbook p\. 65)\)/, '')}. ${c[2]}</li>`).join('');
+    fb($('#sortFb'), 'ok', `<strong>All 14 in the right box.</strong><ul class="explain">${why}</ul><button class="btn primary" id="toR2">Round 2: the public good test ▶</button>`);
+    $('#toR2').addEventListener('click', startR2);
+  } else {
+    fb($('#sortFb'), wrong ? 'no' : 'info', `${right} / 14 correct and locked.` + (wrong ? ` ${wrong} in the wrong box (red): move them.` : '') + (left ? ` ${left} still to place.` : '') + ' Ask: can people who do not pay be stopped? Does it create external benefits or external costs? Is there only one seller?');
+  }
+});
+$('#sortReset').addEventListener('click', () => { if (selCard) selCard = null; buildSort(); });
+
+/* Round 2: public good test */
+const ITEMS = [
+  ['Flood embankments in Nonthaburi', false, false, 'Every house behind the wall is protected, paid or not.', 'Protecting one more house leaves no less protection for the others.'],
+  ['Street lighting', false, false, 'You cannot stop a walker who has not paid from using the light.', 'One more walker does not make the street darker.'],
+  ['A ride on the BTS', true, true, 'Ticket gates stop people who do not pay.', 'At rush hour, the space you take is not there for someone else.'],
+  ['A place at SISB', true, true, 'Families who do not pay the fees cannot send their child.', 'Each place taken is one fewer place for someone else.'],
+  ['National defence', false, false, 'The army protects everyone in Thailand, including people who pay no tax.', 'Protecting one more person leaves no less protection for others.'],
+  ['A Netflix subscription', true, false, 'No password, no Netflix: non-payers are excluded.', 'Your watching does not stop anyone else watching.'],
+];
+let r2Order = [], r2Idx = 0, r2First = 0, r2FirstTry = true;
+function startR2() {
+  $('#sortR1').style.display = 'none'; $('#sortR2').style.display = 'block';
+  r2Order = shuffle(ITEMS.map((_, i) => i)); r2Idx = 0; r2First = 0;
+  const st = $('#r2Steps'); st.innerHTML = '';
+  r2Order.forEach(() => { const s = document.createElement('div'); s.className = 'st'; st.appendChild(s); });
+  renderR2();
+}
+function renderR2() {
+  const it = ITEMS[r2Order[r2Idx]];
+  $$('#r2Steps .st').forEach((s, k) => { s.className = 'st' + (k < r2Idx ? ' done' : k === r2Idx ? ' on' : ''); s.textContent = k + 1; });
+  $('#r2Card').innerHTML = `<div class="nm">${it[0]}</div>`;
+  const qs = $('#r2Qs'); qs.innerHTML = ''; $('#r2Next').style.display = 'none';
+  r2FirstTry = true;
+  const isPublic = !it[1] && !it[2];
+  const q = (parent, text, opts, k, ok, no, next) => mcq(parent, text, opts, k, ok, no, next, 'testq');
+  q(qs, 'Test 1. Can people who do not pay be stopped from using it?', ['Yes, they can be stopped', 'No, they cannot be stopped'], it[1] ? 0 : 1,
+    (it[1] ? '<strong>Excludable.</strong> ' : '<strong>Non-excludable.</strong> ') + it[3], 'Think: is there a gate, a ticket, a fee or a password?', () => {
+      q(qs, 'Test 2. Does one person using it leave less for others?', ['Yes, there is less for others', 'No, there is just as much for others'], it[2] ? 0 : 1,
+        (it[2] ? '<strong>Rivalrous.</strong> ' : '<strong>Non-rivalrous.</strong> ') + it[4], 'Imagine one more person using it. Is anyone else worse off?', () => {
+          q(qs, 'So, is it a public good?', ['Yes: it passes both tests', 'No: it fails at least one test'], isPublic ? 0 : 1,
+            isPublic ? 'Right. It is non-excludable <em>and</em> non-rivalrous, so no firm can make a profit from it. The government provides it.' :
+              (it[0] === 'A place at SISB' ? 'Right: not a public good. But education creates external benefits, so it is a <strong>merit good</strong>.' : 'Right: not a public good, so a firm can sell it for a profit.'),
+            'Check both answers above. A public good must pass both tests.', () => {
+              if (r2FirstTry) r2First++;
+              if (r2Idx + 1 < r2Order.length) $('#r2Next').style.display = 'inline-block';
+              else {
+                $$('#r2Steps .st').forEach((s) => (s.className = 'st done'));
+                qs.insertAdjacentHTML('beforeend', `<div class="fb show ok"><strong>Finished.</strong> ${r2First} / 6 items with no mistakes. Public goods: flood embankments, street lighting, national defence.</div>`);
+                markDone('sort', 't2', 'Sort it', `Round 1 14/14; public good test ${r2First}/6 first try`);
+              }
+            });
+        });
+    });
+}
+$('#r2Qs').addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.choice'); if (b && b.classList.contains('no')) r2FirstTry = false; });
+$('#r2Next').addEventListener('click', () => { r2Idx++; renderR2(); });
+
+/* ================= TAB 4: ORDER ================= */
+const STORIES = [
+  { name: 'External costs: burning cane', s: [
+    'Burning the field is the cheapest way for a farmer to harvest his sugarcane.',
+    '<span class="conn">This leads to</span> smoke and PM2.5 dust drifting over towns and cities.',
+    '<span class="conn">As a result,</span> third parties pay external costs: clinic visits, air purifiers and closed schools.',
+    '<span class="conn">This leads to</span> a social cost much higher than the farmer\'s private cost, but he does not pay the difference.',
+    '<span class="conn">Therefore,</span> too much burning happens and resources are not allocated efficiently: market failure.'],
+    model: '<span class="conn">An external cost means</span> a bad side-effect that third parties pay for, with no compensation. <span class="conn">For example,</span> when farmers burn sugarcane, families in Bangkok pay for air purifiers and clinic visits. <span class="conn">This happens because</span> the farmer only counts his private costs. <span class="conn">Therefore,</span> too much burning takes place and the market fails.' },
+  { name: 'Merit good: HPV vaccine', s: [
+    'A family thinks only about the private benefit of the HPV vaccine.',
+    '<span class="conn">This leads to</span> some families not buying it when the price is higher than that private benefit.',
+    '<span class="conn">As a result,</span> fewer girls are vaccinated and the virus spreads more easily.',
+    '<span class="conn">This leads to</span> more people becoming ill, so society loses the external benefits.',
+    '<span class="conn">Therefore,</span> the vaccine is under-consumed, so the Thai government gives it free to Grade 5 girls.'],
+    model: '<span class="conn">A merit good means</span> a good with external benefits that is under-consumed in a free market. <span class="conn">For example,</span> the HPV vaccine protects the girl and also the people around her. <span class="conn">This happens because</span> families only count the private benefit. <span class="conn">Therefore,</span> the vaccine is under-consumed, so the Thai government gives it free to Grade 5 girls.' },
+  { name: 'Public good: flood embankments', s: [
+    'A flood embankment protects every house behind it.',
+    '<span class="conn">This leads to</span> people who do not pay being protected anyway, because it is non-excludable.',
+    '<span class="conn">As a result,</span> many people would wait for others to pay, so very few would pay at all.',
+    '<span class="conn">This leads to</span> no private firm being able to make a profit from building it.',
+    '<span class="conn">Therefore,</span> the market does not provide it, so the government builds it with tax money.'],
+    model: '<span class="conn">A public good means</span> a good that is non-excludable and non-rivalrous. <span class="conn">For example,</span> the flood embankments in Nonthaburi protect every house behind them. <span class="conn">This happens because</span> a firm cannot stop people who do not pay from being protected. <span class="conn">Therefore,</span> no firm can make a profit, so the government provides it, paid for by taxes.' },
+];
+let story = 0, placed = [], storiesDone = new Set();
+function renderStoryPick() {
+  const sp = $('#storyPick'); sp.innerHTML = '';
+  STORIES.forEach((s, i) => {
+    const b = document.createElement('button'); b.className = 'case' + (i === story ? ' on' : '') + (storiesDone.has(i) ? ' done' : '');
+    b.textContent = s.name; b.addEventListener('click', () => { story = i; buildOrder(); });
+    sp.appendChild(b);
+  });
+}
+const LABELS = ['Cause', 'Effect 1', 'Effect 2', 'Effect 3', 'Outcome'];
+function buildOrder() {
+  renderStoryPick();
+  placed = [];
+  const st = STORIES[story];
+  const slots = $('#slots'); slots.innerHTML = '';
+  st.s.forEach((_, i) => {
+    const d = document.createElement('div'); d.className = 'slot';
+    d.innerHTML = `<span class="num">${i + 1}</span><span class="txt"><span class="note">${LABELS[i]}</span></span>`;
+    d.addEventListener('click', () => { if (placed[i] === undefined || d.classList.contains('ok')) return; unplace(i); });
+    slots.appendChild(d);
+  });
+  const pool = $('#pool'); pool.innerHTML = '';
+  shuffle(st.s.map((_, i) => i)).forEach((i) => {
+    const b = document.createElement('button'); b.className = 'pcard'; b.dataset.i = i; b.innerHTML = st.s[i];
+    b.addEventListener('click', () => {
+      const free = [...Array(st.s.length).keys()].find((k) => placed[k] === undefined);
+      if (free === undefined) return;
+      placed[free] = i; b.disabled = true; renderSlots();
+    });
+    pool.appendChild(b);
+  });
+  $('#orderFb').className = 'fb';
+}
+function unplace(k) { const i = placed[k]; placed[k] = undefined; const b = $(`#pool .pcard[data-i="${i}"]`); if (b) b.disabled = false; renderSlots(); }
+function renderSlots() {
+  const st = STORIES[story];
+  $$('#slots .slot').forEach((d, k) => {
+    d.classList.remove('ok', 'no');
+    if (placed[k] === undefined) { d.classList.remove('filled'); $('.txt', d).innerHTML = `<span class="note">${LABELS[k]}</span>`; }
+    else { d.classList.add('filled'); $('.txt', d).innerHTML = st.s[placed[k]]; }
+  });
+}
+$('#orderCheck').addEventListener('click', () => {
+  const st = STORIES[story];
+  if (placed.filter((x) => x !== undefined).length < st.s.length) { fb($('#orderFb'), 'info', 'Place all five sentences first.'); return; }
+  let right = 0;
+  $$('#slots .slot').forEach((d, k) => { if (placed[k] === k) { d.classList.add('ok'); right++; } else d.classList.add('no'); });
+  if (right === st.s.length) {
+    storiesDone.add(story); renderStoryPick();
+    fb($('#orderFb'), 'ok', `<strong>Chain complete.</strong> Each link starts with a connector from the sentence starters.<div class="model"><strong>Say it in words (C-grade model):</strong> ${st.model}</div>` + (storiesDone.size < STORIES.length ? '<p style="margin:8px 0 0">Now choose another chain above.</p>' : '<p style="margin:8px 0 0"><strong>All three chains done.</strong></p>'));
+    if (storiesDone.size === STORIES.length) markDone('order', 't3', 'Order it', 'All 3 chains');
+  } else {
+    fb($('#orderFb'), 'no', `${right} / 5 in the right place. Tap a red sentence to send it back. Tip: the cause comes first, and the outcome starts with "Therefore".`);
+  }
+});
+$('#orderReset').addEventListener('click', buildOrder);
+buildOrder();
+
+/* ================= TAB 5: QUIZ ================= */
+const QUIZ = [
+  ['What is market failure?', ['When the market forces of demand and supply fail to allocate resources efficiently', 'When a firm goes out of business', 'When prices rise because demand rises', 'When the government sets all prices'], 'The market gets the allocation of resources wrong (p. 60).'],
+  ['A farmer pays workers to cut his sugarcane. What kind of cost is this?', ['A private cost', 'An external cost', 'A social benefit', 'An external benefit'], 'He made the decision and he pays it.'],
+  ['Smoke from a factory makes people who live nearby ill. What is this?', ['An external cost', 'A private cost', 'A private benefit', 'A merit good'], 'A negative side-effect paid by third parties, with no compensation.'],
+  ['How is social cost calculated?', ['Private costs + external costs', 'Private costs − external costs', 'External costs − private benefits', 'Private benefits + external benefits'], 'The social cost is the full cost to society.'],
+  ['A firm\'s private costs are ฿500 and the external costs it causes are ฿200. What is the social cost?', ['฿700', '฿300', '฿500', '฿200'], '฿500 + ฿200 = ฿700.'],
+  ['Which is an external benefit?', ['A neighbour enjoys the flowers in your well-kept garden', 'You eat vegetables from your own garden', 'You buy seeds for your garden', 'Your garden makes your own house look nicer to you'], 'The neighbour is a third party who gains without paying (p. 61).'],
+  ['What is social benefit?', ['Private benefit + external benefit', 'Private benefit − external benefit', 'Private cost + external benefit', 'External benefit only'], 'The full benefit to society.'],
+  ['What are the two features of a public good?', ['Non-excludable and non-rivalrous', 'Excludable and rivalrous', 'Cheap and easy to find', 'Made by firms for profit'], 'Both tests must be passed (p. 63).'],
+  ['Why will a private firm not supply street lighting?', ['It cannot charge the people who use it, so it cannot make a profit', 'Nobody wants street lighting', 'It is too cheap to make', 'It creates external costs'], 'No way to charge users means no profit motive.'],
+  ['Which is a public good?', ['A flood defence system', 'A ride on the BTS', 'A bottle of water', 'A place at a private school'], 'Everyone behind the flood wall is protected, paid or not.'],
+  ['What does "non-rivalrous" mean?', ['One person\'s use does not leave less for others', 'People who do not pay can be stopped from using it', 'Only one firm sells it', 'It is sold at a high price'], 'There is no competition to use it.'],
+  ['What is a merit good?', ['A good with external benefits that is under-consumed in a free market', 'A good with external costs that is over-consumed', 'A good that only rich people can buy', 'A good that nobody can be excluded from'], 'Merit goods create positive spillover effects (p. 64).'],
+  ['Which is a merit good?', ['Vaccinations', 'Cigarettes', 'Gambling', 'Sugary drinks'], 'Vaccinations protect third parties as well as the person (p. 61).'],
+  ['Without government help, merit goods are likely to be…', ['under-consumed', 'over-consumed', 'non-excludable', 'free goods'], 'People count only the private benefit.'],
+  ['Which is a demerit good?', ['E-cigarettes', 'Education', 'Street lighting', 'Museums'], 'They cause external costs (p. 64).'],
+  ['Why do demerit goods cause market failure?', ['They are over-consumed and cause external costs', 'They are under-consumed and create external benefits', 'Nobody can be excluded from them', 'Only the government provides them'], 'Without government action, too much is produced and consumed.'],
+  ['How can a monopoly cause market failure?', ['It can charge higher prices or supply less than if it faced competition', 'It always lowers its prices', 'It creates only external benefits', 'It must provide public goods'], 'Abuse of market power (p. 65).'],
+  ['Why does the Thai government give the HPV vaccine free to Grade 5 girls?', ['It creates external benefits and would be under-consumed', 'It creates external costs', 'It is a demerit good', 'Firms make too many vaccines'], 'A merit good: the social benefit is greater than the private benefit.'],
+  ['A farmer burns his field. Who is a third party?', ['A child in Bangkok whose school closes because of the smoke', 'The farmer', 'The workers the farmer pays to cut the cane', 'The sugar mill that buys the cane'], 'Third parties are not involved in the activity.'],
+  ['Overuse of antibiotics helps bacteria become resistant, so medicines stop working for other people. This is…', ['an external cost of consumption', 'a private benefit', 'a public good', 'an external benefit'], 'From the Activity list on p. 62.'],
+];
+let qSet = [], qIdx = 0, qScore = 0;
+function startQuiz() {
+  qSet = shuffle(QUIZ.map((_, i) => i)).slice(0, 10).map((i) => ({ i, opts: shuffle(QUIZ[i][1]) }));
+  qIdx = 0; qScore = 0; renderQ();
+}
+function renderQ() {
+  const card = $('#quizCard');
+  if (qIdx >= qSet.length) {
+    card.innerHTML = `<h2>Quick quiz: finished</h2><div class="score">${qScore} / 10</div><p>${qScore >= 8 ? 'Excellent. You are ready for the workbook.' : qScore >= 6 ? 'Good. Check the ones you missed in Chapter 13, pp. 60–65.' : 'Reread pp. 60–65, then try a new set.'}</p><button class="btn primary" id="again">Try a new set of 10</button>`;
+    $('#again').addEventListener('click', startQuiz);
+    markDone('quiz', 't4', 'Quick quiz', `${qScore}/10`);
+    return;
+  }
+  const q = QUIZ[qSet[qIdx].i], opts = qSet[qIdx].opts;
+  card.innerHTML = `<div class="qmeta">Question ${qIdx + 1} of 10 · Score ${qScore}</div><h3 style="font-size:19px">${q[0]}</h3><div id="opts"></div><div class="fb" id="qFb"></div><div class="row" style="margin-top:10px"><button class="btn primary" id="qNext" style="display:none">${qIdx + 1 < 10 ? 'Next question ▶' : 'See my score ▶'}</button></div>`;
+  let answered = false;
+  opts.forEach((o, j) => {
+    const b = document.createElement('button'); b.className = 'opt'; b.dataset.o = o;
+    b.innerHTML = `<span class="k">${'ABCD'[j]}</span>${o}`;
+    b.addEventListener('click', () => {
+      if (answered) return; answered = true;
+      const correct = o === q[1][0];
+      if (correct) { qScore++; b.classList.add('ok'); fb($('#qFb'), 'ok', '<strong>Correct.</strong> ' + q[2]); }
+      else {
+        b.classList.add('no');
+        $$('.opt', card).forEach((x) => { if (x.dataset.o === q[1][0]) x.classList.add('ok'); });
+        fb($('#qFb'), 'no', '<strong>Not this time.</strong> ' + q[2]);
+      }
+      $('#qNext').style.display = 'inline-block';
+    });
+    $('#opts').appendChild(b);
+  });
+  $('#qNext').addEventListener('click', () => { qIdx++; renderQ(); });
+}
+startQuiz();
+
+</script>
+</body>
+</html>
